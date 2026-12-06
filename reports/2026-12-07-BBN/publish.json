@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "BBN",
+ "company_name": "Baby Bunting Group Limited",
+ "report_date": "7 December 2026",
+ "report_date_iso": "2026-12-07",
+ "package_id": "2026-12-07_1046_1a24dc0c0e33c248_a1",
+ "handoff_created_at": "2026-12-07T10:55:01+11:00",
+ "pdf_sha256": "56fc3da06d4e79e32cba49551e4092ef3fa72c02abee4e61e25fee2c781de1a1",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-07-BBN/TAR_BBN_7Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-07-BBN/TAR_BBN_7Dec2026_cover.png",
+ "title": "Baby Bunting: FY27 NPAT Guidance Cut to $14m-$17m",
+ "caption": "The Announcement Room | Baby Bunting Group Limited (BBN)\n\nAccording to the Vitti Capital Daily Mover dated 7 December 2026, Baby Bunting Group Limited shares fell 14.2% in morning trade to $0.9950.\n\nVitti points to three possible drivers of the move:\n• FY27 NPAT guidance cut ~24% at midpoint to $14 million-$17 million, from…\n• Comp store sales guidance cut to 0%-2% from 3%-5% on tougher Q2 trading\n• Gross margin guidance cut to 41.5%-42% on fuel costs, price investment\n\nKey points:\n• FY27 NPAT guidance: $14m-$17m\n• YTD total sales growth: 0.8%\n• Net debt guide, 1H-end: $32m\n• Cost-out plan targets $5-$6 million annualised, ~$3 million in 2H FY27\n• FY27 capex reduced to $30 million-$34 million (from $33 million-$37 million)\n\nLooking ahead, Vitti flags three key risks: H2-weighted earnings, price investment payback and consumer conditions.\n\nIn this two-page investor report, we look at:\n• What may have driven the move\n• What changes now\n• How we got here\n• Key risks and the Vitti view\n\nASX: BBN | 7 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #BBN #BabyBunting #EquityResearch #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a24dc0c0e33c248",
+  "pdf_name": "BBN-2026-12-07-draft.pdf",
+  "pdf_sha256": "806eb39e6b243834e4491e3bb762d27d3e51809797acfacd4f35841ba656ddb0",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a24dc0bd0e-e5fe8936-dd85-4804-b397-f57c6ac7665b-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1AUjAOtGJtFcDXEPB9fdFz_r9CdDwlqiR",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.1.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "47718977746",
+  "cover_sha256": "29fd2cd4a70fb4f7bd6192ac1a8bd2a82ee944ce2acfe7ffed5dbb34579d9592"
+ }
+}
