@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "CKF",
+ "company_name": "Collins Foods Limited",
+ "report_date": "8 December 2026",
+ "report_date_iso": "2026-12-08",
+ "package_id": "2026-12-08_1046_1a252e74490a228f_a1",
+ "handoff_created_at": "2026-12-08T10:55:04+11:00",
+ "pdf_sha256": "0ff642d02a301171e2eb09264793dcfa5d0c650edeba1d1a5597a4a28efd03c7",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-08-CKF/TAR_CKF_8Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-08-CKF/TAR_CKF_8Dec2026_cover.png",
+ "title": "Collins Foods: Shares Down 10.3% in Morning Trade",
+ "caption": "The Announcement Room | Collins Foods Limited (CKF)\n\nAccording to the Vitti Capital Daily Mover dated 8 December 2026, Collins Foods Limited shares fell 10.3% in morning trade to $8.515.\n\nVitti points to three possible drivers of the move:\n• Underlying NPAT up just 0.2% despite record $764.9m revenue, up 5.3%\n• Germany SSS fell 4.4% in HY27, stayed negative (-5.2%) in H2's first 7 weeks\n• H2 EBITDA margin guided below pcp on new-occasion spend, junior-rate cost\n\nKey points:\n• HY27 underlying NPAT: $31.6M\n• Germany HY27 SSS: -4.4%\n• Net leverage ratio: 1.01x\n• Net leverage rises to 1.01x from 0.77x after $50.7m Bavarian buy\n• FY27 capex guided to upper end of $80-100m, up from $54.4m in FY26\n\nLooking ahead, Vitti flags three key risks: Germany turnaround unproven, rising leverage and wage remediation/class action.\n\nIn this two-page investor report, we look at:\n• What may have driven the move\n• What changes now\n• How we got here\n• Key risks and the Vitti view\n\nASX: CKF | 8 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #CKF #CollinsFoods #EquityResearch #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a252e74490a228f",
+  "pdf_name": "CKF-2026-12-08-draft.pdf",
+  "pdf_sha256": "52ef19812c2b6ccf4b94b28b2154dffab4b8fc90436cce253fff6d7562475a51",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a252e7418f-f73af24e-c0fb-470c-89a3-31d014841170-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "18gTuFmOygcGCkBHOntHFThRtAEyw7fcz",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.1.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "47948820090",
+  "cover_sha256": "c5b91ecb4ad8d8dd37d6699047eb64971da446dccffe566f168427249d4545e4"
+ }
+}
