@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "BTR",
+ "company_name": "Brightstar Resources Limited",
+ "report_date": "9 December 2026",
+ "report_date_iso": "2026-12-09",
+ "package_id": "2026-12-09_1047_1a2580ddd6b21d1b_a1",
+ "handoff_created_at": "2026-12-09T10:55:02+11:00",
+ "pdf_sha256": "1a396675404bcc0831815e30a7aa44199a268e53fd8d49019d8336ac5df9c22c",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-09-BTR/TAR_BTR_9Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-09-BTR/TAR_BTR_9Dec2026_cover.png",
+ "title": "BTR: Shares Down 10.8% in Morning Trade",
+ "caption": "The Announcement Room | Brightstar Resources Limited (BTR)\n\nAccording to the Vitti Capital Daily Mover dated 9 December 2026, Brightstar Resources Limited shares fell 10.8% in morning trade to $0.5800.\n\nVitti points to three possible drivers of the move:\n• Sandstone PFS sets pre-production capex at $801m plus $960m after start-up\n• Peak funding of $802m still to be sourced via debt and equity, alongside DFS\n• First gold not targeted until March quarter 2030, over three years away\n\nKey points:\n• Sandstone PRE-TAX NPV5: $2.4Bn\n• PRE-production capital: $801M\n• Targeted first gold: Mar Qtr 2030\n• DFS begins January 2027, targeted for completion March quarter 2028\n• FID targeted June quarter 2028, contingent on project funding being arranged\n\nLooking ahead, Vitti flags three key risks: funding not yet arranged, DFS and FID still pending and 28% of production is Inferred.\n\nIn this two-page investor report, we look at:\n• What may have driven the move\n• What changes now\n• How we got here\n• Key risks and the Vitti view\n\nASX: BTR | 9 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #BTR #BrightstarResources #EquityResearch #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2580ddd6b21d1b",
+  "pdf_name": "BTR-2026-12-09-draft.pdf",
+  "pdf_sha256": "5902bf6e4fe7f05780d64e94936b6ac1d3c0f03dd89e17f771a497451dd7f13a",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2580dd970-fdde9516-dc9a-4d74-843b-ef4d5e32f17d-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1DHaknBqo55g0XdfE7bgmwkhb0pUQe3Mv",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.1.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "48191115811",
+  "cover_sha256": "e300c60f9a453515598ab12ac4c387d7cc61b655199a44063b976b71ec0cb407"
+ }
+}
