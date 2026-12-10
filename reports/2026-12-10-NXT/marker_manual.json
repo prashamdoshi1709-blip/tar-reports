@@ -6,5 +6,12 @@
   "cover_sha256": "354e46a7fad6ce99a362b8f191f1c62325458679fe56ca5ab5720677d53a115a",
   "title": "NEXTDC: Shares Up 18.8% in Morning Trade",
   "caption_sha256": "0c6d807ef7502b8d5cd343017798f0198d73c308d000381bb737747441b56ddc",
-  "note": "Manual marker for the owner-authorised one-time publication after the 3:15 PM cutoff (10 Dec 2026). Report and caption built by tar_gen v1.2 (deterministic template writer) from the verified 10 Dec package; every content, layout and PDF check passed and the publisher accepted the handoff in verify mode. Posted through Buffer by hand, not by the publisher. No publish.json by design. Schedule and cutoff unchanged."
+  "note": "Manual marker for the owner-authorised one-time publication after the 3:15 PM cutoff (10 Dec 2026). Report built by tar_gen v1.2 (deterministic template writer) from the verified 10 Dec package; every content, layout and PDF check passed and the publisher accepted the handoff in verify mode. Posted by the owner by hand in Buffer (share now) at 6:20 PM Sydney; the PDF Buffer sent is byte-identical to pdf_sha256. Not posted by the publisher; no publish.json by design, so it is never republished. Schedule and cutoff unchanged.",
+  "buffer_post_id": "6b1a52bed5871ef6e4b93dcc",
+  "buffer_share_mode": "shareNow",
+  "sent_at": "2026-12-10T07:20:52.034Z",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536691387329740801",
+  "document_title_as_posted": "NEXTDC: Shares Up 18.8% in Morning Trade.",
+  "posted_pdf_sha256_verified": true,
+  "caption_as_posted": "none (the post went out with an empty caption; caption_sha256 is the prepared caption, not what was posted)"
 }
