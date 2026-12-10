@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "GL1",
+ "company_name": "Global Lithium Resources Limited",
+ "report_date": "11 December 2026",
+ "report_date_iso": "2026-12-11",
+ "package_id": "2026-12-11_1046_1a2625a4a696286b_a1",
+ "handoff_created_at": "2026-12-11T10:55:06+11:00",
+ "pdf_sha256": "ef43f761ebde5f452064906e24fdcf5e98f64c5a88efbe3a47ece6cfad112be0",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-11-GL1/TAR_GL1_11Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-11-GL1/TAR_GL1_11Dec2026_cover.png",
+ "title": "GL1: Shares Up 12.3% in Morning Trade",
+ "caption": "The Announcement Room | Global Lithium Resources Limited (GL1)\n\nGlobal Lithium Resources shares rose 12.3% in morning trade to $1.095. FIRB gave written no-objection to Titan Scheme, meeting that condition.\n\nWhy it matters: FIRB clearance removes one of the last unwaivable conditions, but the Scheme still needs shareholder and Court approval before the $1.15 cash is paid.\n\nKey points:\n• Scheme offer price: $1.15\n• Scheme meeting date: 22 Dec 2026\n• Volume VS 30-DAY AVG: 4.1x\n• Shareholder vote at Scheme Meeting set for AWST, 22 December 2026\n• Second Court Hearing and Court approval still required for implementation\n\nWhat to watch: shareholder vote threshold, court approval outstanding and Material Adverse Change window.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Global Lithium Resources Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: GL1 | 11 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #GL1 #GlobalLithiumResources #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2625a4a696286b",
+  "pdf_name": "GL1-2026-12-11-draft.pdf",
+  "pdf_sha256": "7cfb732fa53eebf59ee3a07e1f5224b981de0d4fb9d5b00ca4e5622bf93f3c0e",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2625a46cc-12f20d12-bb62-4941-8ee0-245962410ae0-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1D659VnwHICXR39uW3vuRbnFLzqsYNeL6",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "48676788473",
+  "cover_sha256": "0b3acdefd8ca64df22388034cba9c7a26b7bc16402898aabfc062b169808cff8"
+ }
+}
