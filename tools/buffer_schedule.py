@@ -440,6 +440,9 @@ def main():
         die(f"duplicate/conflict: existing Buffer post(s) {[p['id'] for p in conflicts]} are not identical to this report")
     if not time_ok():
         die("3:15 PM cutoff reached before createPost")
+    # A PDF post never goes out without its caption (10 Dec 2026: a manual post went out with empty text).
+    if not isinstance(cap, str) or len(cap.strip()) < 200 or not cap.strip().startswith("The Announcement Room | "):
+        die("caption empty or incomplete: a PDF is never posted without its full caption")
 
     # ---- the single createPost call; an uncertain outcome is never retried, Buffer is re-read first
     slot = early_slot(now_syd())  # REV 8: publish as soon as every check has passed (now + about 3 minutes)
