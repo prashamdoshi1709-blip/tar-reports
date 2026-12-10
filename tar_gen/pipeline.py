@@ -1,10 +1,10 @@
-"""Write -> check -> render -> verify loop for one verified Vitti package. Fails closed: GenError unless every check passes."""
+"""Write -> check -> render -> verify loop for one verified source package. Fails closed: GenError unless every check passes."""
 import os, subprocess, sys
 
 from .caption import build_caption
 from .checks import check_report, sanitize
 from .common import BAD, GenError, TOOLS, file_stem, long_date
-from .render import render, visual_check
+from .render import MAX_BLANK_PT, render, visual_check
 
 
 def clean_title(ident, title):
@@ -15,10 +15,10 @@ def _layout_feedback(layout):
     out = []
     for page, bottom, top in layout["overflow"]:
         over = round(bottom - top + 10)
-        where = ("lede, facts, context or the chart" if page == 1 else "why, watch items or the TAR take")
+        where = ("lede, the chart or timeline, why or facts" if page == 1 else "context, monitor next, risks or the analyst view")
         out.append(f"page {page} is about {over}pt too long: shorten {where} (keep every figure exact)")
     for i, c in enumerate(layout["clearance_pt"], 1):
-        if c > 1012.5 - 220 - 320:
+        if c > MAX_BLANK_PT:
             out.append(f"page {i} has {c}pt of empty space: add useful detail from the source")
     return out
 
@@ -52,7 +52,7 @@ def build(ident, writer, out_dir, max_attempts=3, log=print, verbose=True):
             layout = render(rep, ident, pdf, png, ctitle)
             problems += _layout_feedback(layout)
             if not problems:
-                problems += visual_check(pdf, layout)
+                problems += visual_check(pdf, layout, max_blank_pt=MAX_BLANK_PT)
         if not problems:
             r = subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "verify_clean_pdf.py"), pdf, ctitle],
                                capture_output=True, text=True)

@@ -50,16 +50,36 @@ Reused unchanged: the Apps Script import and its Drive packages, `tools/filing_c
 | Daily Mover sha256 equals the Apps Script record; real text layer | `tar_gen/vitti.py` |
 | Ticker, company and date agree in email subject, file name, PDF metadata and PDF text; email arrived that day | `tar_gen/vitti.py` |
 | Every figure in report and caption appears in the Vitti material (Daily Mover or the company announcement Vitti attached); no rounding, conversions or own calculations | `tar_gen/checks.py` |
-| No other ASX code; no "draft"/"approved"; no em dashes; no clock times; no advice wording; Vitti attribution in the caption | `tar_gen/checks.py` |
-| Two pages, 810 x 1012.5 pt, nothing runs into the sources/footer, no half-empty page | `tar_gen/render.py` |
+| No other ASX code; no "draft"/"approved"; no em dashes; no clock times; no contractions; no advice wording; written text never names the research provider (source credit is fixed text, see Branding) | `tar_gen/checks.py` |
+| Two pages, 810 x 1012.5 pt, nothing runs into the sources/footer, at most 300 pt blank per page (sections placed to balance the pages) | `tar_gen/render.py` |
 | Spelling (hunspell en_AU/en_US: likely typos), repeated words, punctuation, brackets, sentence starts | `tar_gen/checks.py`, `tar_gen/spell.py` |
 | Clean PDF (title, fonts, forbidden wording in text, metadata, raw bytes) | `tools/verify_clean_pdf.py` |
 | No report already exists for the day; this email / Daily Mover not used before | `tar_gen/run.py` |
 | The existing publisher accepts the handoff (schema 4, caption, title, files, hashes, PDF, cover) | `tar_gen/handoff.py` |
 | Then, at publication: Pages serves the same bytes, Buffer duplicate / one-per-day rules, 3:15 PM cutoff | existing publisher |
 
-Sources, attribution ("Vitti Capital Daily Mover ... TAR has not independently verified the figures"), the disclaimer
-and the caption's first line, date line and hashtags are fixed text, never AI-written. Handoffs always carry
+Sources, the research credit, the disclaimer and the caption's first line, credit line, date line and hashtags are
+fixed text, never AI-written.
+
+### Branding and attribution (v1.2, 10 Dec 2026)
+
+Public branding is The Announcement Room only: no "Vitti view", no provider name in headlines, analysis, captions or
+hashtags (`tar_gen/checks.py`). The research source is credited in fixed text, set by
+`config/auto-publish.json` `vitti_generator.attribution`:
+
+- `named` (default, the credit the generator has always carried): the PDF source block says "Parts of the analysis are
+  adapted from the Vitti Capital Daily Mover, third-party research supplied to The Announcement Room" and the caption
+  carries one line "Source: <company> ASX announcements; analysis adapted from the Vitti Capital Daily Mover."
+- `generic`: the provider is not named ("third-party research"). Switch only after the owner confirms that no legal or
+  contractual attribution obligation requires the name.
+
+### Flexible generation and recovery (v1.2)
+
+Only a headline, one reason or change, one key risk and four points in total are required. Figure tiles, the share
+move, the chart, the timeline, company statements and the analyst view are each shown only when the source has them.
+An open failure issue blocks only an exact repeat (same package, same generator version); a new package or a code fix
+is retried, at most 3 times a day, commenting on the same issue. A committed report for the day always stops the
+generator first (REPORT_EXISTS), so a recovery can never produce a second report or post. Handoffs always carry
 `vitti_source.independently_verified: false`.
 
 ## Writers: MODE A and MODE B ($0 either way)

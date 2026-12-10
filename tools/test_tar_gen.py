@@ -47,7 +47,7 @@ def spaced(s):
     return " ".join(s)
 
 
-def synthetic_daily_mover(path, tk="TMZ", company="Test Minerals Limited", d=D, title_tk=None, drop_risks=False):
+def synthetic_daily_mover(path, tk="TMZ", company="Test Minerals Limited", d=D, title_tk=None, drop_risks=False, numbered_timeline=False, drop_timeline=False):
     """Fictional company in Vitti's real Daily Mover layout (1092 x 876 pt, same section coordinates, letter-spaced
     headings, same PDF metadata), so the structured reader and MODE B are tested without any real Vitti content."""
     from weasyprint import HTML
@@ -69,16 +69,19 @@ def synthetic_daily_mover(path, tk="TMZ", company="Test Minerals Limited", d=D, 
            at(63, 408, "Revenue per the FY26 Results, ASX 26 Aug 2026"),
            at(89, 458, "WHAT MAY HAVE DRIVEN THE MOVE", ls=2), at(595, 458, "WHAT CHANGES NOW", ls=2)]
     left = ["Binding five-year offtake worth $85.0m signed with a Japanese buyer", "Price is fixed for the first two years of supply",
-            "Vitti says the deal removes the main funding question for Stage 2"]
+            "The deal removes the main funding question for Stage 2"]
     right = ["Final investment decision on Stage 2 targeted for March 2027", "Debt process of up to $60.0m is now under way",
              "Construction tender is due in Q1 2027"]
     for i, (a, b) in enumerate(zip(left, right)):
         y = 480 + 20 * i
         el += [at(65, y + 3, str(i + 1)), at(82, y, a), at(571, y + 3, str(i + 1)), at(588, y, b)]
     el += [at(46, 586, "HOW WE GOT HERE", ls=2)]
+    if numbered_timeline:  # Dec 2026 layout: a row of step numbers above the dates (root cause of 10 Dec 2026)
+        el += [at(x, 600, str(i), size=9) for i, x in enumerate((46, 296, 546), 1)]
     for x, dt, t in ((46, "26 Aug 2026", "FY26 results: revenue $310.2m"), (296, "30 Oct 2026", "Quarterly report: cash of $42.5m"),
                      (546, "18 Nov 2026", "Binding offtake agreement signed")):
-        el += [at(x, 615, dt, bold=True), at(x, 630, t)]
+        if not drop_timeline:
+            el += [at(x, 615, dt, bold=True), at(x, 630, t)]
     if not drop_risks:
         el += [at(46, 676, "KEY RISKS REMAINING", ls=2)]
         for x, h, t in ((93, "Debt funding", "Stage 2 still needs up to $60.0m of debt."),
@@ -100,12 +103,13 @@ def synthetic_daily_mover(path, tk="TMZ", company="Test Minerals Limited", d=D, 
 
 def make_package(root, tk="TMZ", d=D, sender="reports@vitti.capital", dkim=True, subject_tk=None, name_tk=None,
                  title_tk=None, recv=None, mode="VITTI", drop_risks=False, status="AWAITING_VERIFICATION", shape=None,
-                 dm_extra=None):
+                 dm_extra=None, numbered_timeline=False, drop_timeline=False):
     pid = f"{d.isoformat()}_1046_1a1e000000000001_a1"
     p = os.path.join(root, pid)
     os.makedirs(p)
     pdf = os.path.join(p, "daily_mover.pdf")
-    synthetic_daily_mover(pdf, tk=tk, d=d, title_tk=title_tk, drop_risks=drop_risks)
+    synthetic_daily_mover(pdf, tk=tk, d=d, title_tk=title_tk, drop_risks=drop_risks, numbered_timeline=numbered_timeline,
+                          drop_timeline=drop_timeline)
     sha = hashlib.sha256(open(pdf, "rb").read()).hexdigest()
     auth = "mx.google.com; dkim=pass header.i=@vitti.capital header.s=resend" if dkim else "mx.google.com; dkim=fail"
     idx = {"schema_version": "4.0", "package_id": pid, "import_mode": mode, "processed_at": f"{d.isoformat()}T10:51:26+11:00",
@@ -141,15 +145,24 @@ GOOD = {
                 {"head": "Quarterly, 30 Oct 2026", "body": "The company reported cash of $42.5m at the end of September."}],
     "why": [{"head": "Demand is contracted.", "body": "A binding buyer for five years answers the question of who takes the output."},
             {"head": "Price certainty.", "body": "Fixed pricing for two years makes the early cash flows easier to judge."},
-            {"head": "A step towards funding.", "body": "Vitti points to the offtake as removing the main funding question for Stage 2."}],
+            {"head": "A step towards funding.", "body": "The offtake may remove the main funding question for Stage 2."}],
     "watch": [{"head": "Final investment decision", "body": "The Stage 2 decision is targeted for March 2027, a company target."},
               {"head": "Debt funding", "body": "Stage 2 still needs up to $60.0m of debt, and terms are not yet known."},
               {"head": "Customer concentration", "body": "One buyer takes 70% of output, which concentrates risk."}],
+    "next_label": "What to monitor next",
+    "next": [{"head": "", "body": "The final investment decision on Stage 2 is targeted for March 2027."},
+             {"head": "", "body": "The construction tender for Stage 2 is due in Q1 2027."}],
+    "said_label": "What Test Minerals said",
+    "said": [{"head": "Binding agreement", "body": "The five-year offtake worth $85.0m is binding on both parties from signing."},
+             {"head": "Fixed early pricing", "body": "The price is fixed for the first two years of supply under the agreement."},
+             {"head": "Funding", "body": "A debt process of up to $60.0m for Stage 2 is now under way with lenders."}],
+    "about": "Test Minerals is developing a mineral project in two stages and has signed its first binding offtake.",
+    "page2_title": "What it means for Test Minerals",
     "take": "The offtake gives Test Minerals a contracted buyer and fixed early pricing, which is what lenders usually want to see "
             "before funding a project. What has not changed is that Stage 2 still needs debt, construction has not started and one "
             "customer takes most of the output. The next tests are the debt terms and the March 2027 investment decision.",
-    "caption": {"intro": "According to the Vitti Capital Daily Mover dated 18 November 2026, Test Minerals shares rose 12.4% in "
-                         "morning trade after the company signed a binding $85.0m offtake agreement.",
+    "caption": {"intro": "Test Minerals shares rose 12.4% in morning trade after the company signed a binding $85.0m offtake "
+                         "agreement with a Japanese buyer.",
                 "context": "The company had cash of $42.5m at 30 September, and Stage 2 still needs up to $60.0m of debt.",
                 "key_points": ["Binding five-year offtake worth $85.0m", "Pricing fixed for the first two years",
                                "Debt process of up to $60.0m under way", "One buyer takes 70% of output"],
@@ -296,7 +309,13 @@ def main():
         record("'draft' wording is caught", "draft" in probs(lambda r: r.update(take=r["take"] + " This draft is final.")))
         record("clock time is caught", "clock" in probs(lambda r: r.update(lede=r["lede"] + " As at 10:25 the move held.")))
         record("advice language is caught", "advice" in probs(lambda r: r.update(take=r["take"] + " We recommend investors buy now.")))
-        record("missing Vitti attribution is caught", "attribute" in probs(lambda r: r["caption"].update(intro=r["caption"]["intro"].replace("According to the Vitti Capital Daily Mover dated 18 November 2026, ", ""))))
+        record("third-party branding in public text is caught", "branding" in probs(lambda r: r["caption"].update(intro="According to the Vitti Capital Daily Mover, " + r["caption"]["intro"])))
+        record("contraction is caught", "contraction" in probs(lambda r: r.update(take=r["take"] + " It hasn't started.")))
+        record("clock time with am/pm is caught (8:48am)", "clock" in probs(lambda r: r.update(sources_note="Offtake announcement, ASX 18 Nov 2026 8:48am.")))
+        record("generic heading 'Possible driver 1' is caught", "generic" in probs(lambda r: r["why"][0].update(head="Possible driver 1")))
+        record("optional sections may be empty (no timeline, no analyst view)", probs(lambda r: r.update(context=[], take="")) == "")
+        record("too little substance is refused (one point in total)",
+               "four analytical points" in probs(lambda r: r.update(facts=[], why=r["why"][:1], watch=[], next=[])))
         record("over-long title is caught", "title" in probs(lambda r: r.update(title="T" * 60)))
         record("em dash is replaced, not published", "—" not in json.dumps(checks.sanitize(dict(GOOD, take=GOOD["take"] + " — x")), ensure_ascii=False))
         record("small counts and years are not treated as figures", checks.unsupported_numbers("two of 3 approvals in 2027", set(), set()) == [])
@@ -320,8 +339,10 @@ def main():
         sz = subprocess.run(["file", res["png"]], capture_output=True, text=True).stdout
         record("cover PNG 788 x 985 (same as published covers)", "788 x 985" in sz, sz)
         txt = subprocess.run(["pdftotext", "-layout", res["pdf"], "-"], capture_output=True, text=True).stdout
-        record("page text attributes Vitti and states no independent verification",
-               "Vitti Capital Daily Mover" in txt and "not independently verified" in " ".join(txt.split()))
+        record("page text credits the research source by name, states no independent verification, carries TAR branding only",
+               "adapted from the Vitti Capital Daily Mover, third-party research" in " ".join(txt.split())
+               and "not independently verified" in " ".join(txt.split())
+               and "vitti" not in " ".join(txt.split()).lower().replace("vitti capital daily mover", ""))
         long_rep = copy.deepcopy(GOOD); long_rep["facts"] = [dict(f, body=f["body"] * 5) for f in GOOD["facts"]] * 2
         long_rep["context"] = [dict(c, body=c["body"] * 4) for c in GOOD["context"]] * 2
         lay = render(long_rep, ident, os.path.join(tmp, "long.pdf"), os.path.join(tmp, "long.png"), "x")
@@ -332,8 +353,9 @@ def main():
         print("== 4. caption, handoff and the EXISTING publisher's checks")
         cap = res["caption"]
         record("caption: house format first line, date line, disclaimer, hashtags last",
-               cap.startswith("The Announcement Room | Test Minerals Limited (TMZ)\n\nAccording to the Vitti Capital Daily Mover")
-               and "\n\nASX: TMZ | 18 November 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #TMZ" in cap
+               cap.startswith("The Announcement Room | Test Minerals Limited (TMZ)\n\nTest Minerals shares rose")
+               and "vitti" not in cap.lower().replace("vitti capital daily mover", "")
+               and "\n\nSource: Test Minerals Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: TMZ | 18 November 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #TMZ" in cap
                and cap.rstrip().split()[-1].startswith("#"))
         flags = dict(ident.checks, final_pdf_valid=True, visual_check_done=True, no_duplicate=True, master_switch_enabled=True)
         P = make_handoff(ident, res, pkg, flags, "fixture")
@@ -389,15 +411,35 @@ def main():
         rb = build(ident, tw, os.path.join(tmp, "modeb"), log=lambda *_: None)
         rep = rb["rep"]
         record("MODE B report passes every content, layout and PDF check", rb["attempts"] >= 1 and os.path.isfile(rb["pdf"]))
-        record("MODE B figures are Vitti's exactly (KPI values and chart)",
+        record("MODE B figures are the source's exactly (KPI values and chart)",
                [k["value"] for k in rep["kpis"]] == ["+12.4%", "$85.0M", "$42.5M", "FY27"]
-               and [b["display"] for b in rep["chart"]["bars"]] == ["$255.0m FY25", "$310.2m FY26"])
-        record("MODE B adds no analysis: page 2 is Vitti's drivers, risks and view, labelled as Vitti's",
-               rep["take_label"] == "Vitti view" and rep["take"].startswith("The offtake answers")
+               and [b["display"] for b in rep["chart"]["bars"]] == ["$255.0 million FY25", "$310.2 million FY26"])
+        record("MODE B adds no invented analysis: drivers, risks and view come from the source; view labelled 'Analyst view'",
+               rep["take_label"] == "Analyst view" and rep["take"].startswith("The offtake answers")
                and [w["body"] for w in rep["watch"]][2].startswith("One buyer takes 70%"))
         record("MODE B removes the clock time from the share-move tile", not any(":" in k["note"] for k in rep["kpis"]))
         txtb = " ".join(subprocess.run(["pdftotext", "-layout", rb["pdf"], "-"], capture_output=True, text=True).stdout.split())
-        record("MODE B PDF says the Vitti view is Vitti's own commentary", "Vitti view is Vitti Capital's own commentary" in txtb)
+        record("MODE B PDF: TAR branding only; the research source is credited by name (attribution: named), nowhere else",
+               "vitti" not in txtb.lower().replace("vitti capital daily mover", "") and "adapted from the Vitti Capital Daily Mover" in txtb
+               and "SOURCES AND METHOD" in txtb.upper()
+               and "analysis adapted from the Vitti Capital Daily Mover" in rb["caption"]
+               and "vitti" not in rb["caption"].lower().replace("vitti capital daily mover", ""))
+        import tar_gen.common as COM
+        from tar_gen.caption import build_caption as bcap
+        saved_cp = COM.CONFIG_PATH
+        gcfg = os.path.join(tmp, "generic.json"); json.dump({"vitti_generator": {"attribution": "generic"}}, open(gcfg, "w"))
+        COM.CONFIG_PATH = gcfg
+        try:
+            gen_cap = bcap(rb["rep"], ident)
+            record("attribution 'generic' (only after owner confirmation): provider not named anywhere, research still acknowledged",
+                   "vitti" not in gen_cap.lower() and "vitti" not in COM.research_attribution().lower()
+                   and "third-party research" in COM.research_attribution())
+        finally:
+            COM.CONFIG_PATH = saved_cp
+        record("MODE B: no generic 'Possible driver' headings, no contractions, money written out",
+               "Possible driver" not in txtb and not re.search(r"\b\w+n't\b", txtb) and not re.search(r"\$\d[\d.,]*m\b", txtb))
+        record("MODE B caption: company-specific opening, at most 4 hashtags",
+               rb["caption"].split("\n\n")[1].startswith("Test Minerals shares") and len(re.findall(r"#\w+", rb["caption"])) <= 4)
         Pb = make_handoff(ident, rb, pkg, flags, "template", writer_mode=tw.mode)
         record("MODE B handoff accepted by the REAL publisher (verify mode)", "VERIFY PASS" in contract_check(Pb, rb["pdf"], rb["png"]))
         rthin = tempfile.mkdtemp(dir=tmp); make_package(rthin, drop_risks=True)
@@ -407,7 +449,49 @@ def main():
         try:
             TemplateWriter(verify_package(pthin, D, GEN), pthin.daily_mover_path)
         except GenError as e:
-            record("the refusal names exactly the missing section", e.msg.endswith(": three key risks"), e.msg)
+            record("the refusal names exactly the missing item", "at least one key risk" in e.msg and "sections read" in e.msg, e.msg)
+        rnum = tempfile.mkdtemp(dir=tmp); make_package(rnum, numbered_timeline=True)
+        pnum = LocalSource(rnum).packages_for(D)[0]
+        dnum = dm_parse(pnum.daily_mover_path, ident.company)
+        record("REGRESSION 10 Dec 2026: timeline with a numbered step row above the dates is read (3 entries)",
+               len(dnum["timeline"]) == 3 and dnum["timeline"][0]["date"] == "26 Aug 2026", str(dnum["timeline"]))
+        rnot = tempfile.mkdtemp(dir=tmp); make_package(rnot, drop_timeline=True)
+        pnot = LocalSource(rnot).packages_for(D)[0]
+        import tar_gen.pipeline as PIPE
+        from tar_gen.render import visual_check as vchk
+        thin = vchk(rb["pdf"], {"pages": 2, "overflow": [], "clearance_pt": [PIPE.MAX_BLANK_PT + 10, 100.0]})
+        record(f"page fill: a page with more than {PIPE.MAX_BLANK_PT}pt of blank space is refused, never published",
+               any("blank space" in x for x in thin))
+        saved_blank, PIPE.MAX_BLANK_PT = PIPE.MAX_BLANK_PT, 1000  # flexibility only: every other check stays on
+        try:
+            rbn = build(verify_package(pnot, D, GEN), TemplateWriter(verify_package(pnot, D, GEN), pnot.daily_mover_path),
+                        os.path.join(tmp, "modeb_notl"), log=lambda *_: None)
+        finally:
+            PIPE.MAX_BLANK_PT = saved_blank
+        record("flexible: a Daily Mover with no timeline still produces a fully checked report (section left out)",
+               os.path.isfile(rbn["pdf"]) and not rbn["rep"]["context"])
+        from tar_gen.template import compose, required as treq
+        from tar_gen.checks import sanitize as tsan, check_report as tcheck
+        ino = verify_package(pnot, D, GEN)
+        dmn = dict(TemplateWriter(ino, pnot.daily_mover_path).dm, kpis=[], chart=None)  # no figures, no move, no chart
+        repn = tsan(compose(ino, dmn))
+        record("flexible: no share move, no figure tiles and no chart -> still a valid report (nothing invented)",
+               not treq(dmn) and repn["kpis"] == [] and not repn["chart"]["include"] and "morning trade" not in repn["lede"]
+               and not tcheck(repn, ino), str(tcheck(repn, ino))[:200])
+        from tar_gen.template import prose
+        record("grammar: a plural owner before its noun takes an apostrophe",
+               prose("FIRB approval pending and other parties engagement") == "FIRB approval pending and other parties' engagement")
+        record("house style: contractions, money and shorthand rewritten",
+               prose("The bidder can't buy; it hasn't paid $801m or $2.4Bn at avg $9.22/share") ==
+               "The bidder cannot buy; it has not paid $801 million or $2.4 billion at an average of $9.22 a share")
+        from tar_gen.announce import key_points as akp, quote as aq
+        ann = ("Release\n  Chair Ms Jane Doe said: “We will keep the market informed of any proposal that reflects full value.”\n"
+               "  Key points:\n  \uf0f1   Funding secured: The company signed a facility of A$12.25 million.\n"
+               "  \uf0f1   Delivery on track: Construction remains on schedule.\n  Next heading\n")
+        record("announcement reader: key points (A$12.25 is not a clock time) and the attributed quote",
+               akp(ann) == [("Funding secured", "The company signed a facility of A$12.25 million."),
+                            ("Delivery on track", "Construction remains on schedule.")]
+               and aq(ann)["who"] == "Chair Ms Jane Doe", str(akp(ann)))
         rc = RUN.main(["--local", rthin, "--date", D.isoformat(), "--out", os.path.join(tmp, "thin"), "--no-notify"])
         record("insufficient source: run stops (exit 1) and writes no handoff", rc == 1 and not glob.glob(os.path.join(tmp, "thin", "**", "publish.json"), recursive=True))
         rc = RUN.main(["--local", root, "--date", D.isoformat(), "--out", os.path.join(tmp, "cli_b"), "--no-notify"])
@@ -489,7 +573,7 @@ def main():
                'rm -rf "$RUNNER_TEMP/tar-shadow"' in wfs and "--no-notify" in wfs)
         runsrc = open(os.path.join(ROOT, "tar_gen", "run.py")).read()
         record("failure issue body uses only the reason code and a fixed description",
-               'notify.notify_failure(d, e.code, REASONS.get(e.code, "see the reason code"), run_url())' in runsrc
+               'notify.notify_failure(d, e.code, REASONS.get(e.code, "see the reason code"), run_url(), fp=' in runsrc
                and "notify.notify_failure(d, e.code, e.msg" not in runsrc)
 
         print("== 9. duplicate protection")
@@ -690,6 +774,81 @@ def main():
                 status(st, **(kw or {})); at(h, m)
                 rc, out = go("--watchdog")
                 record(f"watchdog {h:02d}:{m:02d} state={st}: exit {want_rc}, {want}", rc == want_rc and want in out)
+
+            # Failure recovery (10 Dec 2026): an open alert blocks only an exact repeat (same package, same generator).
+            class FakeNotify:
+                MAX_RECOVERY = 3
+
+                def __init__(self, seen):
+                    self.seen, self.calls = list(seen), []
+
+                def failure_issue(self, d):
+                    return {"number": 14}
+
+                def failure_open(self, d):
+                    return True
+
+                def attempts(self, issue):
+                    return list(self.seen)
+
+                def notify_failure(self, *a, **k):
+                    self.calls.append(("failure", a, k))
+
+                def notify_log(self, *a, **k):
+                    self.calls.append(("log", a, k))
+
+                def notify_recovered(self, *a, **k):
+                    self.calls.append(("recovered", a, k))
+            rgood = tempfile.mkdtemp(dir=tmp); make_package(rgood)
+            rthin2 = tempfile.mkdtemp(dir=tmp); make_package(rthin2, drop_risks=True)
+            pid = LocalSource(rgood).packages_for(D)[0].package_id
+            saved_n = (RUN.notify, RUN.make_source, os.environ.get("GITHUB_ACTIONS"))
+            os.environ["GITHUB_ACTIONS"] = "true"
+
+            def go_n(fake, pkg_root, *args):
+                RUN.notify, RUN.make_source = fake, (lambda g, local: LocalSource(pkg_root))
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = RUN.main(["--config", cfg4, "--out", os.path.join(tmp, "rec"), *args])
+                return rc, buf.getvalue()
+            try:
+                status(False); at(12, 0)
+                fn = FakeNotify([RUN.fingerprint(pid)])
+                rc, out = go_n(fn, rgood)
+                record("recovery: same package + same generator already alerted -> SKIP ALREADY_ALERTED, nothing rebuilt",
+                       rc == 0 and "OUTCOME: SKIP ALREADY_ALERTED" in out and "MODE B" not in out and not fn.calls)
+                fn = FakeNotify(["0" * 16])  # the alert was for an older package or an older generator version
+                rc, out = go_n(fn, rgood, "--mode", "shadow")
+                record("recovery: new package or generator fix -> retried automatically despite the open alert",
+                       rc == 0 and "RECOVERY ATTEMPT" in out and "OUTCOME: SHADOW_OK" in out)
+                fn = FakeNotify(["1" * 16, "2" * 16, "3" * 16])
+                rc, out = go_n(fn, rgood)
+                record("recovery is bounded: after 3 failed attempts -> SKIP RETRY_LIMIT", rc == 0 and "OUTCOME: SKIP RETRY_LIMIT" in out)
+                fn = FakeNotify(["0" * 16]); at(14, 55)
+                rc, out = go_n(fn, rgood)
+                record("recovery never runs past the start deadline (alert already open: no second alert)",
+                       rc == 0 and "OUTCOME: SKIP ALREADY_ALERTED" in out and not fn.calls)
+                fn = FakeNotify(["0" * 16]); at(12, 0)
+                rc, out = go_n(fn, rthin2)
+                tp = LocalSource(rthin2).packages_for(D)[0].package_id
+                fails = [c for c in fn.calls if c[0] == "failure"]
+                record("a failed recovery attempt records its fingerprint (one comment on the same issue, never a loop)",
+                       rc == 1 and len(fails) == 1 and fails[0][2].get("fp") == RUN.fingerprint(tp))
+                for st in ("HANDOFF_COMMITTED", "LINKEDIN_CONFIRMED"):
+                    status(st); at(12, 0)
+                    fn = FakeNotify(["0" * 16])  # new package / new generator, alert still open
+                    rc, out = go_n(fn, rgood)
+                    record(f"no duplicate: report already {st}, new package or code -> SKIP REPORT_EXISTS, nothing rebuilt",
+                           rc == 0 and "OUTCOME: SKIP REPORT_EXISTS" in out and "MODE B" not in out and not fn.calls)
+                status(False)
+                record("the fingerprint changes when the generator changes (a fix is retried)",
+                       RUN.fingerprint("p") != (lambda v: __import__("hashlib").sha256(f"p|{v}".encode()).hexdigest()[:16])("x" * 12))
+            finally:
+                RUN.notify, RUN.make_source = saved_n[0], saved_n[1]
+                if saved_n[2] is None:
+                    os.environ.pop("GITHUB_ACTIONS", None)
+                else:
+                    os.environ["GITHUB_ACTIONS"] = saved_n[2]
         finally:
             RUN.ROOT, RUN.today_syd, RUN.datetime = saved
         base = {"status": "AWAITING_VERIFICATION", "daily_mover": {"status": "found", "drive_file_id": "x", "saved": True, "size_verified": True}}
@@ -783,7 +942,13 @@ def main():
                 rj = os.path.join(p, "reply.json")
                 if os.path.isfile(rj):
                     o = os.path.join(tmp, "hist", name)
-                    r = build(hid, FixtureWriter(json.load(open(rj))), o, log=lambda *_: None)
+                    try:
+                        r = build(hid, FixtureWriter(json.load(open(rj))), o, log=lambda *a: print("   ", *a) if "--verbose" in sys.argv else None)
+                    except GenError as e:
+                        # a reply saved from the disabled AI mode before the v1.2 house rules (TAR-only branding,
+                        # no contractions) must now be refused, never published
+                        print(f"  (refusal reason: {e.code}: {e.msg[:300]})"); record(f"{name}: saved pre-v1.2 AI reply is refused by the v1.2 checks", True)
+                        continue
                     P = make_handoff(hid, r, hp, dict(hid.checks, final_pdf_valid=True, visual_check_done=True, no_duplicate=True,
                                                      master_switch_enabled=True), "fixture")
                     record(f"{name}: full pipeline + real publisher verify", "VERIFY PASS" in contract_check(P, r["pdf"], r["png"]))

@@ -15,6 +15,8 @@
       "reports@vitti.capital"
     ],
     "dkim_domain": "vitti.capital",
+    "attribution_note": "Source credit wording. named (default): fixed source text and a caption credit line name the Vitti Capital Daily Mover as the research source. generic: provider not named. Change to generic only after the owner confirms no attribution obligation requires the name. Report text never names the provider in either mode.",
+    "attribution": "named",
     "writer_mode": "template",
     "gemini_data_use_authorised": false,
     "gemini_models": [

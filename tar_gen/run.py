@@ -26,7 +26,7 @@ In publish mode the PDF, cover and publish.json are committed to main in one com
 Exit codes: 0 = done, nothing to do, or a transient problem that the next scheduled run retries; 1 = final failure
 (an issue is opened, the run turns red and GitHub emails the owner).
 """
-import argparse, glob, json, os, shutil, subprocess, sys
+import argparse, glob, hashlib, json, os, shutil, subprocess, sys
 from datetime import datetime, time as dtime, timedelta
 
 from .common import CONFIG_PATH, GenError, ROOT, SYD, folder_rel, is_trading_day, load_config, parse_iso_date, today_syd
@@ -42,7 +42,8 @@ FALLBACK_CODES = {"AI_QUOTA", "AI_UNAVAILABLE", "AI_AUTH", "AI_MODEL_UNAVAILABLE
                   "AI_BAD_JSON", "AI_TRUNCATED", "AI_NOT_CONFIGURED", "AI_NOT_AUTHORISED", "CHECKS_FAILED"}
 REASONS = {
     "NO_PACKAGE": "no Vitti Daily Mover package in Drive for the day", "NO_VALID_PACKAGE": "packages failed verification",
-    "DUPLICATE": "this Vitti email was already used", "INSUFFICIENT_SOURCE": "the Daily Mover lacks a section a report needs",
+    "DUPLICATE": "this Vitti email was already used", "INSUFFICIENT_SOURCE": "the source package lacks the minimum content a report needs (see the run log for the missing items)",
+    "RETRY_LIMIT": "automatic recovery attempts for the day are used up",
     "CHECKS_FAILED": "the report failed the content checks", "PDF_NOT_CLEAN": "the PDF failed verify_clean_pdf.py",
     "PUBLISHER_REJECTED": "the existing publisher's checks rejected the handoff",
     "MISSED_START_WINDOW": "no run reached the generator before the start deadline (GitHub schedule/dispatch too late)",
@@ -199,6 +200,22 @@ def write_report(ident, pkg, g, out_dir, fixture=None, log=print, verbose=True):
     return build(ident, w, out_dir, max_attempts=attempts, log=log, verbose=verbose), w.mode, "template", fallback
 
 
+def code_version():
+    """Hash of everything that decides what the generator produces: its code, its assets and its configuration."""
+    h = hashlib.sha256()
+    base = os.path.dirname(os.path.abspath(__file__))
+    for p in sorted(glob.glob(os.path.join(base, "*.py")) + glob.glob(os.path.join(base, "assets", "*.json"))
+                    + glob.glob(os.path.join(base, "assets", "*.css")) + [CONFIG_PATH]):
+        with open(p, "rb") as f:
+            h.update(os.path.basename(p).encode() + b"\0" + f.read())
+    return h.hexdigest()[:12]
+
+
+def fingerprint(package_id):
+    """Identifies one attempt: the newest source package for the day and the generator version that handled it."""
+    return hashlib.sha256(f"{package_id or 'none'}|{code_version()}".encode()).hexdigest()[:16]
+
+
 def watchdog(cfg, g, d, now, notify_on):
     """Missed-publication detector. Reads only the repository (reports/<date>-*/status.json written by the publisher).
     Exit 1 + one alert issue per day when a trading day did not end with a post; exit 0 otherwise."""
@@ -293,13 +310,33 @@ def main(argv=None):
         log(f"ALREADY HAVE A REPORT FOR {d}: {', '.join(os.path.basename(x) for x in existing_report(d))}. One report per trading day.")
         outcome("SKIP", "REPORT_EXISTS")
         return 0
-    if notify_on and live_day and notify.failure_open(d):
-        log(f"PAUSED: the day's failure was already alerted (issue open); close it to allow a retry.")
-        outcome("SKIP", "ALREADY_ALERTED")
-        return 0
     missed = live_day and not a.ignore_schedule and now.time() > hhmm(g.get("latest_start", "14:40"))
+    issue = notify.failure_issue(d) if notify_on and live_day else None
+    if issue:
+        # An open alert blocks only an exact repeat. A new or corrected package, or a generator fix, is retried (bounded).
+        seen = notify.attempts(issue)
+        fp = None
+        if not missed:
+            try:
+                pk = make_source(g, a.local).packages_for(d)
+                fp = fingerprint(pk[0].package_id if pk else None)
+            except GenError as e:
+                log(f"PAUSED: could not read the source to check for a new package ({e.code}); the next run checks again.")
+                outcome("RETRY", e.code)
+                return 0
+        if missed or fp in seen:
+            log("PAUSED: this failure is already alerted and nothing has changed (same package, same generator version). "
+                "A new package or a generator fix will be retried automatically.")
+            outcome("SKIP", "ALREADY_ALERTED")
+            return 0
+        if len(seen) >= notify.MAX_RECOVERY:
+            log(f"PAUSED: {len(seen)} attempts already failed today; no further automatic retries (close the issue to force one).")
+            outcome("SKIP", "RETRY_LIMIT")
+            return 0
+        log("RECOVERY ATTEMPT: the alerted failure is retried because the package or the generator changed.")
 
     give_up = live_day and now.time() >= hhmm(g.get("give_up_after", "14:30"))
+    pkg_id = [None]
     try:
         if missed:
             # A trading day, no report, and the start deadline has passed: this is a MISSED day, never a green skip.
@@ -307,6 +344,7 @@ def main(argv=None):
                            "(publisher cutoff 3:15 PM) and no report exists")
         src = make_source(g, a.local)
         pkgs = src.packages_for(d)
+        pkg_id[0] = pkgs[0].package_id if pkgs else None
         if not pkgs:
             if live_day and now.time() >= hhmm(g.get("no_package_alert_after", "13:00")):
                 raise GenError("NO_PACKAGE", f"no Vitti Daily Mover package in Drive for {d}")
@@ -323,6 +361,7 @@ def main(argv=None):
                 log(f"  a package was rejected: {safe(e)}")
         if not ident:
             raise GenError("NO_VALID_PACKAGE", "every package for the day failed verification: " + "; ".join(errors))
+        pkg_id[0] = pkgs[0].package_id
         log(f"PACKAGE {d}: sender, DKIM, hash and identity verified; {len(ident.support)} supporting announcement(s)"
             + ("" if PUBLIC else f" [{ident.company} ({ident.ticker}), {pkg.package_id}]"))
         dup = used_before(ident)
@@ -361,12 +400,15 @@ def main(argv=None):
             outcome("SHADOW_OK", "NOT_PUBLISHED", reason)
             return 0
         sha = commit_and_push([res["pdf"], res["png"], os.path.join(out_dir, "publish.json")], rel,
-                              f"TAR {ident.ticker} {d.day} {d.strftime('%b %Y')}: automated report from the Vitti Daily Mover (schema 4 handoff)")
+                              f"TAR {ident.ticker} {d.day} {d.strftime('%b %Y')}: automated report (schema 4 handoff)")
         request_pages_build()
         log(f"HANDED OFF: commit {sha} on main; the TAR Buffer Schedule workflow verifies and publishes it.")
         summary(f"### HANDED OFF TO PUBLISHER\n- {ident.ticker} {d}\n- commit `{sha}`\n- PDF sha256 `{P['pdf_sha256']}`")
         if notify_on:
             notify.notify_log(f"{d.isoformat()} {ident.ticker}: report generated and handed to the publisher (commit {sha}). {run_url()}")
+            if issue:
+                notify.notify_recovered(d, f"report generated and handed to the publisher (commit {sha}); the publisher "
+                                           f"posts it and records the LinkedIn status in status.json. {run_url()}")
         outcome("PUBLISHED_HANDOFF", "HANDED_TO_PUBLISHER", f"commit {sha[:7]}")
         return 0
     except GenError as e:
@@ -379,7 +421,7 @@ def main(argv=None):
         log(f"::error title=NO REPORT::{safe(e)}")
         summary(f"### NO REPORT\n- date {d}\n- {safe(e)}")
         if notify_on and live_day:
-            notify.notify_failure(d, e.code, REASONS.get(e.code, "see the reason code"), run_url())
+            notify.notify_failure(d, e.code, REASONS.get(e.code, "see the reason code"), run_url(), fp=fingerprint(pkg_id[0]))
         outcome("FAIL", e.code)
         return 1
 

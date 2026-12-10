@@ -1,0 +1,6 @@
+{
+ "note": "What the company does: one plain, factual sentence per ticker, shown in 'What the company does'. Owner-reviewed text only; no promotional wording and no figures. When a ticker has no entry, the generator uses the first plain sentence of the 'About <company>' paragraph of the day's ASX announcement, or leaves the section out.",
+ "profiles": {
+  "NXT": "NEXTDC is an ASX-listed data centre-as-a-service provider that designs, builds and operates data centres, including Australia's only network of Uptime Institute certified Tier IV facilities, for cloud computing providers, enterprises and government."
+ }
+}
