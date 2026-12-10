@@ -1,0 +1,24 @@
+{
+  "state": "LINKEDIN_CONFIRMED",
+  "final": true,
+  "manual": true,
+  "history": [
+    {
+      "state": "BUFFER_SENT",
+      "at": "2026-12-10T18:20:52+11:00",
+      "buffer_post_id": "6b1a52bed5871ef6e4b93dcc",
+      "note": "owner-authorised manual post (share now)"
+    },
+    {
+      "state": "LINKEDIN_CONFIRMED",
+      "at": "2026-12-10T18:20:52+11:00",
+      "buffer_post_id": "6b1a52bed5871ef6e4b93dcc",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536691387329740801"
+    }
+  ],
+  "pdf_sha256": "3fd2168af3182aa14c90ab3a971b7d75a5629ce824851fd64fba51a7e3dd62a1",
+  "buffer_post_id": "6b1a52bed5871ef6e4b93dcc",
+  "sent_at": "2026-12-10T07:20:52.034Z",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536691387329740801",
+  "updated_at": "2026-12-10T18:20:52+11:00"
+}
