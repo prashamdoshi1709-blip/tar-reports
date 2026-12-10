@@ -1,0 +1,10 @@
+{
+  "manual": true,
+  "company_name": "NEXTDC Limited",
+  "ticker": "NXT",
+  "pdf_sha256": "3fd2168af3182aa14c90ab3a971b7d75a5629ce824851fd64fba51a7e3dd62a1",
+  "cover_sha256": "354e46a7fad6ce99a362b8f191f1c62325458679fe56ca5ab5720677d53a115a",
+  "title": "NEXTDC: Shares Up 18.8% in Morning Trade",
+  "caption_sha256": "0c6d807ef7502b8d5cd343017798f0198d73c308d000381bb737747441b56ddc",
+  "note": "Manual marker for the owner-authorised one-time publication after the 3:15 PM cutoff (10 Dec 2026). Report and caption built by tar_gen v1.2 (deterministic template writer) from the verified 10 Dec package; every content, layout and PDF check passed and the publisher accepted the handoff in verify mode. Posted through Buffer by hand, not by the publisher. No publish.json by design. Schedule and cutoff unchanged."
+}
