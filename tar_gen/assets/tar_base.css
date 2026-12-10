@@ -72,3 +72,25 @@ svg text { font-family:'Inter',sans-serif; }
 .take { background:var(--panel); border-top:1.2pt solid var(--orange); padding:12pt 16pt; margin:12pt 0 0; }
 .take .label { margin-top:0; }
 .take p { margin:0; font-size:11.3pt; line-height:1.45; }
+
+/* v1.2 (Dec 2026): flexible sections, visual timeline, numbered lists, sources and method block. */
+.sec .label { margin-top:0; }
+.nl p { margin:0; padding:5pt 0 5pt 22pt; border-top:.6pt solid var(--rule); font-size:10.6pt; position:relative; }
+.nl p:first-child { border-top:none; }
+.nl .no { position:absolute; left:0; top:4pt; font-family:'Lora',serif; font-weight:700; font-size:13pt; color:var(--teal); }
+.panel.nl p { border-top-color:#e2d6c2; }
+.pair { gap:20pt; } .pair .panel { margin:0; }
+.tl { display:flex; position:relative; margin:4pt 0 2pt; }
+.tl:before { content:""; position:absolute; left:0; right:0; top:5pt; border-top:1.4pt solid var(--teal); }
+.tl .e { flex:1; padding-right:12pt; position:relative; }
+.tl .dot { width:11pt; height:11pt; border-radius:6pt; background:var(--teal); border:2pt solid var(--bg); margin-bottom:6pt; position:relative; }
+.tl .e:last-child .dot { background:var(--orange); }
+.tl .dt { font-weight:700; font-size:10pt; margin-bottom:2pt; } .tl .tx { font-size:9.8pt; line-height:1.35; }
+.method { border-top:.8pt solid var(--navy); padding-top:6pt; }
+.para.small { font-size:9.4pt; color:var(--muted); }
+.take { margin-top:10pt; }
+.said p { margin:0; padding:5pt 0; border-top:.6pt solid var(--rule); font-size:10.4pt; }
+.said p b { font-weight:700; }
+.quote { border-left:3pt solid var(--teal); padding:4pt 0 4pt 14pt; }
+.quote p { margin:0; font-family:'Lora',serif; font-style:italic; font-size:13pt; line-height:1.42; }
+.quote .who { margin-top:5pt; font-size:9.2pt; letter-spacing:1pt; text-transform:uppercase; font-weight:600; color:var(--muted); }

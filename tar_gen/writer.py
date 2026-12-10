@@ -46,15 +46,15 @@ SCHEMA = {
 
 SYSTEM = """You write The Announcement Room (TAR): a two-page investor report and its LinkedIn caption about one ASX company's announcement, for busy retail investors. TAR explains what happened, why it matters and what comes next.
 
-Your only source is the material in the user message: the Vitti Capital Daily Mover (a one-page analyst snapshot) and, when supplied, the company's own ASX announcement(s) of the same day that Vitti sent with it. TAR does not do its own research.
+Your only source is the material in the user message: a one-page third-party analyst snapshot and, when supplied, the company's own ASX announcement(s) of the same day. Public text carries The Announcement Room's branding only: never name the snapshot's publisher or analyst. Attribute facts to the company's announcements; the fixed source block acknowledges the third-party research.
 
 Accuracy rules (an automated checker enforces them and rejects the report otherwise):
 - Every figure you write (amounts, percentages, prices, multiples, counts with units, dates' days) must appear in the source material exactly as written there. Do not round, convert currencies or units, annualise, add, subtract or compute anything. If a comparison is not stated in the source, describe it without a number.
 - Keep currency symbols exactly as the source shows them (do not add A$, NZ$ or US$ unless the source does).
 - The share move in the Daily Mover is an intraday figure from morning trade, not a close. Say "in morning trade". Never write clock times.
 - Company guidance, targets and expectations are not results: label them as guidance or targets.
-- Where Vitti gives a reason for the move, attribute it ("Vitti points to ..."); do not present it as certain.
-- Mention no other ASX code than the company's own. Do not name Vitti's analyst.
+- Reasons for the move are interpretation, not fact: say so ("the market appeared to focus on ..."); do not present them as certain.
+- Mention no other ASX code than the company's own. Write "$2.69 million", not "$2.69m". No contractions. No generic headings such as "Possible driver 1".
 - Never use the words "draft" or "approved". Never use em dashes. No personal advice, no buy/sell/hold language, no price targets.
 
 Style: Australian English, plain words, short sentences, active voice, no hype or exclamation marks, no emojis. Write for an intelligent reader who has not seen the announcement. Each item heading is a short phrase; each body is one or two sentences.
@@ -62,18 +62,18 @@ Style: Australian English, plain words, short sentences, active voice, no hype o
 Layout (two fixed pages; lengths matter, the pipeline measures the real layout):
 - title: under 55 characters, "<Short company name>: <what happened>".
 - headline: one sentence, 50-110 characters. lede: 2-3 sentences, under 430 characters.
-- kpis: 3 or 4 headline figures from the source; value is the bare figure (max 12 characters, e.g. "+12.4%", "$1.25", "$85.0M"), label names it, note adds context (max 75 characters). Use tone "orange" for the share move, "teal" for the main deal or result figure, "navy" otherwise.
+- kpis: 2 to 4 headline figures from the source; value is the bare figure (max 12 characters, e.g. "+12.4%", "$1.25", "$85.0M"), label names it, note adds context (max 75 characters). Use tone "orange" for the share move, "teal" for the main deal or result figure, "navy" otherwise.
 - chart: include only if the Daily Mover itself shows a chart series; copy its 2-6 values exactly (value as a number, display as written, e.g. "$34.2m FY26"); label is an upper-case-style caption sentence. Otherwise include=false, empty label/note, no bars.
 - facts: 3-5 items, what the announcement says. context: 2-4 items, how we got here (earlier events from the source timeline).
-- why: exactly 3 items, why investors appeared to focus on it. watch: 3-4 items, what investors should watch next (approvals, dates, risks the source names).
+- why: up to 3 items, why investors appeared to focus on it. watch: 3-4 items, what investors should watch next (approvals, dates, risks the source names).
 - take: the TAR take, 3-4 balanced sentences weighing what is positive against what is still uncertain, under 560 characters.
-- caption: intro starts "According to the Vitti Capital Daily Mover dated <date>, <company> ..." and states the move and the news; context adds the second most important point; key_points 3-6 short bullets (no bullet symbols); looking_ahead starts "Looking ahead, ..."; we_look_at exactly 4 short phrases describing the report's sections; hashtags 1-3 words such as the company's short name and its sector, without '#'."""
+- caption: intro opens with the company and what happened (company-specific, not a template) and states the move and the news; context adds the second most important point; key_points 3-6 short bullets (no bullet symbols); looking_ahead starts "Looking ahead, ..."; we_look_at 2-5 short phrases describing the report's sections; hashtags 1-3 words such as the company's short name and its sector, without '#'."""
 
 
 def user_prompt(ident):
     parts = [f"Company: {ident.company}\nASX code: {ident.ticker}\nReport date: {long_date(ident.date)}\n"
              f"Vitti email subject: {ident.subject}\n",
-             "=== VITTI CAPITAL DAILY MOVER (text extracted from the PDF; letter-spaced labels were joined) ===\n" + ident.dm_text]
+             "=== THIRD-PARTY ANALYST SNAPSHOT (text extracted from the PDF; letter-spaced labels were joined) ===\n" + ident.dm_text]
     for name, text in ident.support:
         parts.append(f"=== COMPANY ASX ANNOUNCEMENT SUPPLIED WITH THE DAILY MOVER: {name} ===\n{text}")
     parts.append("Write the TAR report for this announcement as JSON matching the schema.")

@@ -1,4 +1,4 @@
-"""Shared constants and helpers for the TAR Vitti generator (tar_gen).
+"""Shared constants and helpers for the TAR report generator (tar_gen).
 
 Every publication rule that the existing publisher (tools/buffer_schedule.py) enforces is imported from there, not copied,
 so the generator and the publisher can never disagree about file names, URLs, caption rules or forbidden wording.
@@ -20,8 +20,34 @@ PAGES = BS.PAGES
 DISCLAIMER = BS.DISCLAIMER          # "General information only. Not financial advice."
 BAD = BS.BAD                        # not approved / approved for publication / draft
 CLOSURES, EARLY_CLOSE = BS.CLOSURES, BS.EARLY_CLOSE
-GENERATOR_VERSION = "1.1.0"
+GENERATOR_VERSION = "1.2.0"
+# Public branding is The Announcement Room's only. The analysis is partly adapted from a third-party research snapshot
+# supplied with each source package, so every report says so in fixed text: third-party research is never presented as
+# TAR's own. Whether that credit names the provider is an attribution decision for the owner, set in
+# config/auto-publish.json vitti_generator.attribution:
+#   "named"   (default; the credit the generator has always carried) - the fixed source text and a caption credit line
+#             name the Vitti Capital Daily Mover as the research source. It is a source credit, not branding.
+#   "generic" - the provider is not named. Use only once the owner confirms no attribution obligation requires the name.
+# Written text (headlines, analysis, captions) never names the provider in either mode (tar_gen.checks).
+CREDIT_SOURCE = "Vitti Capital Daily Mover"
+ATTRIBUTION_TEXT = {
+    "named": f"Parts of the analysis are adapted from the {CREDIT_SOURCE}, third-party research supplied to The Announcement Room.",
+    "generic": "Parts of the analysis are adapted from third-party research supplied to The Announcement Room.",
+}
 CONFIG_PATH = os.path.join(ROOT, "config", "auto-publish.json")
+
+
+def attribution_mode():
+    """'named' unless the owner has set vitti_generator.attribution to 'generic'. Unreadable config -> 'named'."""
+    try:
+        v = (json.load(open(CONFIG_PATH, encoding="utf-8")).get("vitti_generator") or {}).get("attribution")
+    except (OSError, ValueError):
+        v = None
+    return "generic" if v == "generic" else "named"
+
+
+def research_attribution():
+    return ATTRIBUTION_TEXT[attribution_mode()]
 
 
 class GenError(Exception):

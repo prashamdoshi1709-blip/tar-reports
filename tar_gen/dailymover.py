@@ -184,14 +184,18 @@ def parse(pdf, company):
 
     # Chart: single-series only; every period gets exactly one value
     if chart_rows:
-        title = join(chart_rows[0])
+        # The title row can run straight into the subtitle (same baseline). The title is the leading run of
+        # upper-case words; the subtitle starts at the first word with lower-case letters and is not used.
+        tw = join(chart_rows[0]).split()
+        lead = next((i for i, w in enumerate(tw) if re.search(r"[a-z]", w)), len(tw))
+        title = " ".join(tw[:lead]) if lead < len(tw) else join(chart_rows[0])
         segs = [s for r in chart_rows for s in segments(r)]
-        legend = [s for s in segs if s[0].x0 > 880]
-        cats_row = next((r for r in chart_rows if r[0].x0 > 200 and all(re.fullmatch(r"(FY|H[12] ?FY|Q[1-4] ?FY|CY|1H|2H)?\d{2,4}", w.t) or w.t in ("H1", "H2") for w in r)), None)
-        clean_title = len(segments(chart_rows[0])) == 1 and all(len(t) <= 22 for t in title.split()) and " " in title
+        legend = [s for s in segs if s[0].x0 > 880 and not re.search(r"\d", join(s))]  # series names, not values
+        cats_row = next((r for r in chart_rows if r[0].x0 > 150 and all(re.fullmatch(r"(FY|H[12] ?FY|Q[1-4] ?FY|CY|1H|2H)?\d{2,4}|[A-Z][a-z]{2}-\d{2}", w.t[:-1] if re.fullmatch(r".*\d[EF]", w.t) else w.t) or w.t in ("H1", "H2") for w in r)), None)
+        clean_title = (len(segments(chart_rows[0])) == 1 or lead < len(tw)) and all(len(t) <= 22 for t in title.split()) and " " in title
         if cats_row and len(legend) == 1 and len(chart_rows) > 2 and clean_title:
             cats = segments(cats_row, gap=12)
-            vals = [s for r in chart_rows for s in segments(r) if s[0].x0 > 200 and s[0].x0 < 880 and r is not cats_row
+            vals = [s for r in chart_rows for s in segments(r) if s[0].x0 > 150 and s not in legend and r is not cats_row
                     and re.fullmatch(r"\$?\d[\d,]*(\.\d+)?[mMbB%]?", join(s))]
             mid = lambda s: (s[0].x0 + s[-1].x1) / 2
             pairs = {}
@@ -201,9 +205,16 @@ def parse(pdf, company):
             sub = join(chart_rows[1]) if len(chart_rows) > 1 else ""
             foot_i = next((i for i, r in enumerate(chart_rows) if r is cats_row), None)
             foot = join(chart_rows[foot_i + 1]) if foot_i is not None and foot_i + 1 < len(chart_rows) else ""
-            if pairs and all(len(v) == 1 for v in pairs.values()) and len(pairs) == len(cats):
-                d["chart"] = {"title": sentence_case(title), "subtitle": sub, "series": join(legend[0]),
-                              "points": [(join(c), pairs[join(c)][0]) for c in cats], "footnote": foot}
+            # An estimate period (FY27E) shown as a range has no single value to plot: it is left out of the bars
+            # (the range stays in the figure tiles); a midpoint is never computed.
+            dropped = [join(c) for c in cats if join(c) not in pairs and re.fullmatch(r".*\d[EF]", join(c))]
+            cats = [c for c in cats if join(c) not in dropped]
+            if any(x in foot for x in dropped):
+                foot = ""  # the footnote explains a period that is not plotted
+            fix = lambda c: re.sub(r"^(H[12]|[12]H)(FY)", r"\1 \2", c)
+            if pairs and all(len(v) == 1 for v in pairs.values()) and len(pairs) == len(cats) >= 2:
+                d["chart"] = {"title": re.sub(r"\b(HAS|HAVE|IS|ARE|WAS|WERE)\b", lambda m: m.group(1).lower(), sentence_case(title)), "subtitle": sub, "series": join(legend[0]),
+                              "points": [(fix(join(c)), pairs[join(c)][0]) for c in cats], "footnote": foot}
 
     # Numbered lists in two columns
     y_lo = rs[i_drv][0].y1
@@ -213,16 +224,22 @@ def parse(pdf, company):
     d["changes"] = _numbered(ws, split, 10_000, y_lo, y_hi) if x_chg else []
 
     # Timeline: date row defines the columns
+    # The date row is the first row of the section that holds dates. Since Dec 2026 Vitti puts a row of step numbers
+    # ("1 2 3 4 5") above the dates; earlier layouts start with the dates. Rows above the date row are not text.
     tl = rs[i_how + 1:end_of(i_how)] if i_how is not None else []
-    if tl:
-        date_row = tl[0]
+    for di, date_row in enumerate(tl[:3]):
         starts, dates = [], []
         for s in segments(date_row, gap=12):
             t = join(s)
             if DATE_RE.match(t):
                 starts.append(s[0].x0); dates.append(t)
+        if len(starts) >= 2:
+            break
+    else:
+        starts, di = [], 0
+    if tl:
         if starts:
-            cols = _columns(tl[1:], starts)
+            cols = _columns(tl[di + 1:], starts)
             d["timeline"] = [{"date": dt, "text": " ".join(c).strip()} for dt, c in zip(dates, cols) if " ".join(c).strip()]
 
     # Key risks: heading row defines the columns
