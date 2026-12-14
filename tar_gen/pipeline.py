@@ -1,5 +1,5 @@
 """Write -> check -> render -> verify loop for one verified source package. Fails closed: GenError unless every check passes."""
-import os, subprocess, sys
+import os, re, subprocess, sys
 
 from .caption import build_caption
 from .checks import check_report, sanitize
@@ -21,6 +21,32 @@ def _layout_feedback(layout):
         if c > MAX_BLANK_PT:
             out.append(f"page {i} has {c}pt of empty space: add useful detail from the source")
     return out
+
+
+def safe_problem_summary(problems):
+    """Only allowlisted field names and failure categories; never include source text, numbers or exception details."""
+    out = []
+    fields = (r"headline|title|topic|lede|facts_label|context_label|take|about|take_label|sources_note|why_label|"
+              r"next_label|watch_label|said_label|page2_title|quote\.(?:who|text)|chart\.(?:label|note|bars\[\d+\](?:\.value)?)|"
+              r"kpis\[\d+\](?:\.(?:value|label|note))?|(?:facts|context|why|watch|next|said)\[\d+\](?:\.(?:head|body))?|"
+              r"caption\.(?:intro|context|looking_ahead|key_points|we_look_at)(?:\[\d+\])?")
+    for problem in problems:
+        m = re.match(r"^(" + fields + r")(?=[: ])", problem)
+        field = m.group(1) if m else "report"
+        kind = "other"
+        for needle, label in (("likely misspelling", "spelling"), ("figures not found", "unsupported-figure"),
+                              ("not a figure in the source", "unsupported-figure"), ("no clock times", "clock"),
+                              ("no contractions", "contraction"), ("punctuation error", "punctuation"),
+                              ("unbalanced brackets", "brackets"), ("repeated word", "repetition"),
+                              ("lower-case letter", "sentence-case"), ("financial advice", "advice"),
+                              ("branding only", "branding"), ("ASX code", "identity"),
+                              ("empty space", "layout-space"), ("too long", "layout-overflow"),
+                              ("characters", "length"), ("schema", "schema"), ("entries", "section-size")):
+            if needle in problem:
+                kind = label
+                break
+        out.append(field + ":" + kind)
+    return ", ".join(out)
 
 
 def build(ident, writer, out_dir, max_attempts=3, log=print, verbose=True):
@@ -64,7 +90,7 @@ def build(ident, writer, out_dir, max_attempts=3, log=print, verbose=True):
                     "layout": layout, "attempts": attempt}
         last = problems
         # Problem texts can quote figures or names from the source: only counts go to public logs (verbose=False).
-        log(f"  attempt {attempt}: {len(problems)} problem(s)" + (": " + " | ".join(problems[:6]) if verbose else ""))
+        log(f"  attempt {attempt}: {len(problems)} problem(s)" + (": " + " | ".join(problems[:6]) if verbose else " [" + safe_problem_summary(problems[:8]) + "]"))
         feedback = ("Your report did not pass TAR's automated checks. Fix every problem below and return the complete "
                     "corrected JSON. Keep everything that was already correct.\n- " + "\n- ".join(problems))
         messages = messages + [{"role": "assistant", "content": content}, {"role": "user", "content": feedback}]

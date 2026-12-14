@@ -484,6 +484,21 @@ def main():
         record("house style: contractions, money and shorthand rewritten",
                prose("The bidder can't buy; it hasn't paid $801m or $2.4Bn at avg $9.22/share") ==
                "The bidder cannot buy; it has not paid $801 million or $2.4 billion at an average of $9.22 a share")
+        record("duration shorthand: singular, plural, compound and uppercase",
+               all(prose(before) == after for before, after in [
+                   ("11-mth PBT fell 18%", "11-month PBT fell 18%"),
+                   ("11 MTHS to November", "11 months to November"),
+                   ("12 mth period", "12 month period"),
+                   ("6-MTH update", "6-month update"),
+                   ("11-MTHS PBT", "11-month PBT"),
+                   ("PBT was $39.5m", "PBT was $39.5 million"),
+                   ("The month ended in November", "The month ended in November")]))
+        from tar_gen.pipeline import safe_problem_summary
+        record("public diagnostics: field and category only, never source text",
+               safe_problem_summary(["lede: likely misspelling(s): confidentialword",
+                                     "caption.intro: figures not found in the source material: 98765",
+                                     "the JSON does not follow the schema (KeyError: confidentialword)"]) ==
+               "lede:spelling, caption.intro:unsupported-figure, report:schema")
         from tar_gen.announce import key_points as akp, quote as aq
         ann = ("Release\n  Chair Ms Jane Doe said: “We will keep the market informed of any proposal that reflects full value.”\n"
                "  Key points:\n  \uf0f1   Funding secured: The company signed a facility of A$12.25 million.\n"

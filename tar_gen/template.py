@@ -104,6 +104,10 @@ def prose(s):
         s = rx.sub(rep, s)
     for pat, rep in ABBREV:
         s = re.sub(pat, rep, s)
+    # Expand duration shorthand without changing the numeric value or financial period.
+    s = re.sub(r"(?<=\d)-mths?\b", "-month", s, flags=re.I)
+    s = re.sub(r"\bmths\b", "months", s, flags=re.I)
+    s = re.sub(r"\bmth\b", "month", s, flags=re.I)
     s = POSSESSIVE.sub(r"\1' \2", s)  # "Other parties engagement" -> "Other parties' engagement"
     s = re.sub(r"\s+", " ", s).strip()
     return s[:1].upper() + s[1:] if s else s
