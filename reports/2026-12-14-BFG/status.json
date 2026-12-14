@@ -1,6 +1,6 @@
 {
-  "state": "BUFFER_SCHEDULED",
-  "final": false,
+  "state": "LINKEDIN_CONFIRMED",
+  "final": true,
   "history": [
     {
       "state": "HANDOFF_COMMITTED",
@@ -10,12 +10,20 @@
       "state": "BUFFER_SCHEDULED",
       "at": "2026-12-14T12:15:51.526752+11:00",
       "buffer_post_id": "6b1f43475f81751efe3e330e"
+    },
+    {
+      "state": "LINKEDIN_CONFIRMED",
+      "at": "2026-12-14T15:24:50.923195+11:00",
+      "buffer_post_id": "6b1f43475f81751efe3e330e",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538049719978278912"
     }
   ],
   "handoff_created_at": "2026-12-14T12:15:06+11:00",
   "handoff_commit": "d0834b81f8527106acc4cffab17786eb36619367",
   "pdf_sha256": "7c2c05b9b992a91396de61c9a01c4cbe366a4002f63619ae62522162a413c8ff",
-  "updated_at": "2026-12-14T12:15:51.526752+11:00",
+  "updated_at": "2026-12-14T15:24:50.923195+11:00",
   "buffer_post_id": "6b1f43475f81751efe3e330e",
-  "due_at": "2026-12-14T12:18:00+11:00"
+  "due_at": "2026-12-14T12:18:00+11:00",
+  "sent_at": "2026-12-14T01:18:23.833Z",
+  "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538049719978278912"
 }
