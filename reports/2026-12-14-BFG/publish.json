@@ -1,0 +1,46 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "BFG",
+ "company_name": "Bell Financial Group Limited",
+ "report_date": "14 December 2026",
+ "report_date_iso": "2026-12-14",
+ "package_id": "2026-12-14_1046_1a271ce9f3b63742_a1",
+ "handoff_created_at": "2026-12-14T12:15:06+11:00",
+ "pdf_sha256": "7c2c05b9b992a91396de61c9a01c4cbe366a4002f63619ae62522162a413c8ff",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-14-BFG/TAR_BFG_14Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-14-BFG/TAR_BFG_14Dec2026_cover.png",
+ "title": "Bell Financial: Softer Markets Division",
+ "caption": "The Announcement Room | Bell Financial Group Limited (BFG)\n\nBell Financial shares fell 9.4% in morning trade to $1.255. 11-month PBT $39.5 million, down 18% on pcp, reversing last year's +17% update.\n\nWhy it matters: A second consecutive swing in the 11-month update raises the question of whether 1H26's record earnings were a cyclical peak rather than a new normal.\n\nKey points:\n• 11-month PBT to Nov-26: $39.5 million\n• Markets PBT (11 months Nov-26): $5.3 million\n• Platforms inflows YTD Nov: $0.9 billion\n• Platforms revenue $90.4 million, up 2%; PBT flat $34.2 million, up 5% ex $1.7 million migration\n• Platforms inflows reached $0.9 billion YTD Nov-26, against $0.6 billion pcp\n\nWhat to watch: 2H26 Markets trend, data security incident fallout and Private Wealth migration costs.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• What Bell Financial said\n• How we got here\n• What to monitor next\n\nSource: Bell Financial Group Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: BFG | 14 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #BFG #BellFinancial #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a271ce9f3b63742",
+  "pdf_name": "BFG-2026-12-14-draft.pdf",
+  "pdf_sha256": "1e54e95775c9908e0a45d81902b9a2f386af99022ab36300d1113a56e2000426",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a271cd61fb-64f66daf-9ed3-4bce-bef0-5893f20a3d6f-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1bsMgdSJldGreSO5KL9kNEqkSFfUUCoCo",
+  "supporting_announcements": [
+   "2026-12-14 Profit before tax down 18% for 11 months to November 2026 [03178337].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "49190362457",
+  "cover_sha256": "5092a2c4d4377860302ceb66712f22e27eb3327e2dad413c7f688c134ef22b3a"
+ }
+}
