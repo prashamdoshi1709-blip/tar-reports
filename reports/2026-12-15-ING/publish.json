@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "ING",
+ "company_name": "Inghams Group Limited",
+ "report_date": "15 December 2026",
+ "report_date_iso": "2026-12-15",
+ "package_id": "2026-12-15_1046_1a276f391e7fbd06_a1",
+ "handoff_created_at": "2026-12-15T11:35:06+11:00",
+ "pdf_sha256": "2b3a4611f6ef2a4f3ca951340c5dd6bcffa776c932514fb6cd94a552bc8ffa89",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-15-ING/TAR_ING_15Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-15-ING/TAR_ING_15Dec2026_cover.png",
+ "title": "Inghams: Shares Down 12.0% in Morning Trade",
+ "caption": "The Announcement Room | Inghams Group Limited (ING)\n\nInghams shares fell 12.0% in morning trade to $1.865. FY27 guidance withdrawn on uncertainty from Woolworths cyber disruption.\n\nWhy it matters: Inghams has quantified the near-term cost of the Woolworths disruption but not its duration, leaving FY27 earnings an open question until February.\n\nKey points:\n• 1H27 EBIT impact: $10-20M\n• FY27 underlying EBIT guidance: $155-170M\n• Next update DUE: 25 Feb 2027\n• 1H27 EBIT faces est $10-20m hit: lower WOW volumes, wastage, weak Wholesale\n• Inghams continues partnering with Woolworths on supply continuity\n\nWhat to watch: unknown disruption duration, Woolworths concentration and wholesale channel weakness.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Inghams Group Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: ING | 15 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #ING #Inghams #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a276f391e7fbd06",
+  "pdf_name": "ING-2026-12-15-draft.pdf",
+  "pdf_sha256": "b58efbd374824e26474fb0ec1121176f55cea15cfc0fc13a50cf386eb9f96cc2",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a276f38d96-1ebb6063-dd4d-4cee-a59d-95c57a193f6b-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1lOhEOIlW7uoGQ8zk07aI-EFI6SNnyv-y",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "49430299047",
+  "cover_sha256": "c5260d48493cc97282910159c402031d5bcf50932b5cafa05a01982c48f29705"
+ }
+}
