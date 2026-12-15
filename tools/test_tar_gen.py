@@ -908,6 +908,10 @@ def main():
         mdrive.stop()
 
         print("== 13. spelling and grammar checks")
+        from tar_gen.spell import typos
+        record("standard cybersecurity vocabulary is not a spelling error",
+               not typos("A cyber disruption, cybersecurity incident, cyberattack, ransomware or malware."))
+        record("spelling still rejects a genuine typo next to technical terms", "frist" in typos("The frist cyber incident."))
         record("a likely typo stops the report", "misspelling" in probs(lambda r: r["facts"][1].update(body="The price is fixed for the frist two years of the agreement.")))
         record("a repeated word stops the report", "repeated word" in probs(lambda r: r["facts"][1].update(body="The price is fixed for the the first two years.")))
         record("broken punctuation stops the report", "punctuation" in probs(lambda r: r.update(take=r["take"].replace(".", " .", 1))))

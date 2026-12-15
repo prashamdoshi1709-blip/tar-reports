@@ -33,6 +33,8 @@ jobs:
           python3 -I tools/test_early_publish.py
       - name: Generator tests
         run: python3 tools/test_tar_gen.py
+      - name: Dispatcher offline retry tests
+        run: node tools/test_tar_dispatch.js
 
   # Private end-to-end check on REAL data, before merge: newest Vitti package in Drive -> MODE B report -> every check ->
   # the real publisher in verify mode. Read-only Drive, no AI, no Buffer, nothing committed, no artifacts; the public log

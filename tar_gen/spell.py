@@ -13,7 +13,9 @@ import functools, re, shutil, subprocess
 
 ALLOW = {"capex", "opex", "counterparty", "unfranked", "unfinalised", "pcp", "pharma", "breakeven", "forma", "wks", "buyback",
          "buybacks", "adj", "cc", "cps", "eps", "npat", "ebitda", "ebit", "offtake", "offtakes", "tolling", "earnout", "guidance",
-         "midpoint", "dividend", "franked", "headroom", "pre", "ytd", "yoy", "hoh", "qoq", "bps", "approx", "vs", "etc", "mpc"}
+         "midpoint", "dividend", "franked", "headroom", "pre", "ytd", "yoy", "hoh", "qoq", "bps", "approx", "vs", "etc", "mpc",
+         # Established cybersecurity terminology is missing from some Hunspell dictionaries.
+         "cyber", "cybersecurity", "cyberattack", "cyberattacks", "ransomware", "malware", "phishing"}
 FALLBACK_COMMON = set("""a an the of in on to for and or per net new sale cash debt up as at by from total share move last first
 fell rose rises falls jumps two three four five years year of after below above over under its it is are was were be been with
 without into out than that this these those via now not no yes back down guidance revenue sales growth margin profit loss deal
