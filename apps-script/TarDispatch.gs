@@ -68,20 +68,34 @@ function tarGithub_(token, method, path, body) {
               headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
                          'X-GitHub-Api-Version': '2022-11-28' } };
   if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
-  return UrlFetchApp.fetch('https://api.github.com/repos/' + TAR_REPO + path, opt);
+  var url = 'https://api.github.com/repos/' + TAR_REPO + path;
+  // Only retry reads: a dispatch POST may have reached GitHub even when the response was lost.
+  var attempts = method.toLowerCase() === 'get' ? 3 : 1;
+  for (var i = 0; i < attempts; i++) {
+    try {
+      var response = UrlFetchApp.fetch(url, opt);
+      var code = response.getResponseCode();
+      if (code !== 408 && code !== 429 && code < 500) return response;
+    } catch (e) {
+      // Do not log raw exceptions or request headers.
+    }
+    if (i + 1 < attempts) Utilities.sleep(1000 * Math.pow(2, i));
+  }
+  throw new Error('TAR GitHub ' + method.toUpperCase() + ' temporarily unavailable');
 }
 
 /** The report folders on main for today (names only), or null if GitHub could not be read. */
 function tarReportsToday_(token, today) {
   var r = tarGithub_(token, 'get', '/contents/reports?ref=main');
-  if (r.getResponseCode() !== 200) return null;
+  if (r.getResponseCode() !== 200) throw new Error('TAR report lookup HTTP ' + r.getResponseCode());
   return JSON.parse(r.getContentText()).filter(function (e) { return e.type === 'dir' && e.name.indexOf(today + '-') === 0; })
     .map(function (e) { return e.name; });
 }
 
 function tarStatusFinal_(token, folder) {
   var r = tarGithub_(token, 'get', '/contents/reports/' + folder + '/status.json?ref=main');
-  if (r.getResponseCode() !== 200) return false;
+  if (r.getResponseCode() === 404) return false;
+  if (r.getResponseCode() !== 200) throw new Error('TAR status lookup HTTP ' + r.getResponseCode());
   try { return JSON.parse(Utilities.newBlob(Utilities.base64Decode(JSON.parse(r.getContentText()).content)).getDataAsString()).final === true; }
   catch (e) { return false; }
 }
@@ -103,6 +117,26 @@ function tarAlertOnce_(props, today, msg) {
 }
 
 function tarDispatchTick() {
+  // No overlapping ticks. A service failure is retried on the next normal tick, not in an unlimited loop.
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var today = Utilities.formatDate(new Date(), TAR_TZ, 'yyyy-MM-dd');
+    var key = 'TAR_TRANSIENT_' + today;
+    try {
+      tarDispatchTickInner_();
+      props.deleteProperty(key);
+    } catch (e) {
+      var n = Number(props.getProperty(key) || 0) + 1;
+      props.setProperty(key, String(n));
+      console.warn('TAR dispatcher tick failed; retry on next scheduled tick (consecutive failures: ' + n + ').');
+      if (n >= 3) tarAlertOnce_(props, today, 'TAR dispatcher failed on three consecutive ticks. Check Apps Script executions and GitHub API connectivity/permissions. The next scheduled tick and GitHub backup remain enabled.');
+    }
+  } finally { lock.releaseLock(); }
+}
+
+function tarDispatchTickInner_() {
   var now = new Date(), props = PropertiesService.getScriptProperties();
   var dow = Number(Utilities.formatDate(now, TAR_TZ, 'u')), hhmm = Number(Utilities.formatDate(now, TAR_TZ, 'HHmm'));
   if (dow > 5 || hhmm < 1000 || hhmm > 1740) return;                 // weekdays only; holidays are skipped by the workflow
@@ -116,10 +150,11 @@ function tarDispatchTick() {
     if (!tarCompletePackageToday_(rootId, today)) return;             // incomplete packages never start anything
     var have = tarReportsToday_(token, today);
     if (have === null || have.length) return;                         // a report exists (or GitHub unreadable): nothing to do
-    if (tarDispatch_(token, 'run', props, today)) {
-      props.setProperty('TAR_RUNS_' + today, String(n + 1));
-      props.setProperty('TAR_LAST_RUN_' + today, String(mins));
-    }
+    // Reserve the attempt before POST: a timeout must not cause an immediate duplicate dispatch.
+    if (Number(Utilities.formatDate(new Date(), TAR_TZ, 'HHmm')) > 1440) return;
+    props.setProperty('TAR_RUNS_' + today, String(n + 1));
+    props.setProperty('TAR_LAST_RUN_' + today, String(mins));
+    tarDispatch_(token, 'run', props, today);
     return;
   }
   if (hhmm >= 1520) {
@@ -127,7 +162,9 @@ function tarDispatchTick() {
     if (mins - lastW < WATCH_GAP_MIN) return;
     var rep = tarReportsToday_(token, today);
     if (rep && rep.length && tarStatusFinal_(token, rep[0])) return;  // published (or finally failed and alerted)
-    if (tarDispatch_(token, 'watchdog', props, today)) props.setProperty('TAR_LAST_WATCH_' + today, String(mins));
+    if (Number(Utilities.formatDate(new Date(), TAR_TZ, 'HHmm')) > 1740) return;
+    props.setProperty('TAR_LAST_WATCH_' + today, String(mins));
+    tarDispatch_(token, 'watchdog', props, today);
   }
 }
 
