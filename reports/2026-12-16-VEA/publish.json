@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "VEA",
+ "company_name": "Viva Energy Group Limited",
+ "report_date": "16 December 2026",
+ "report_date_iso": "2026-12-16",
+ "package_id": "2026-12-16_1046_1a27c1a280929a0b_a1",
+ "handoff_created_at": "2026-12-16T13:46:24+11:00",
+ "pdf_sha256": "a7c7a2bd71909dcdbada84606b896fe2a172d226426f31a9cf03e77980b1501e",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-16-VEA/TAR_VEA_16Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-16-VEA/TAR_VEA_16Dec2026_cover.png",
+ "title": "Viva Energy: Shares Down 14.3% in Morning Trade",
+ "caption": "The Announcement Room | Viva Energy Group Limited (VEA)\n\nViva Energy shares fell 14.3% in morning trade to $2.150. Nov GRM fell to US$10.9/bbl, down US$11.3/bbl on Oct, on premia, freight.\n\nAlso driving the move: co. flags reported 4Q26 E&I EBITDA loss; adjusted E&I EBITDA stays positive.\n\nKey points:\n• November GRM: US$10.9/bbl\n• October GRM: US$22.2/bbl\n• VITOL FSA renewal option: 5 years\n• Vitol's FSA renewal still needs shareholder OK under LR 10.1\n• Forward crude premia soften on recovering Gulf exports, weaker Asian margins\n\nWhat to watch: 4Q26 earnings uncertainty, FSA renewal not yet approved and margin volatility persists.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Viva Energy Group Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: VEA | 16 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #VEA #VivaEnergy #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a27c1a280929a0b",
+  "pdf_name": "VEA-2026-12-16-draft.pdf",
+  "pdf_sha256": "46182bba51b91d6071f720738a8b398db5a517ffd3ac08b9fbf0b550ed40c583",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a27c1a24dc-3c59c2b9-276c-4bfe-a997-5c76820774b7-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1Jwg4m6YtaPEMuzm9a9yviKOlc7dSY4hF",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "49704286893",
+  "cover_sha256": "5e0812502484430aa2a926d1c17638885170a904f55810c58154f713d302ee93"
+ }
+}
