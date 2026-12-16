@@ -1,0 +1,46 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "STV",
+ "company_name": "Swift TV Ltd",
+ "report_date": "17 December 2026",
+ "report_date_iso": "2026-12-17",
+ "package_id": "2026-12-17_1046_1a28140d7eaf514b_a1",
+ "handoff_created_at": "2026-12-17T10:55:48+11:00",
+ "pdf_sha256": "f9a2bbb149260b426052d189d08e045e8d46edd4e6f6857809fcccbab0bc6955",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-17-STV/TAR_STV_17Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-17-STV/TAR_STV_17Dec2026_cover.png",
+ "title": "Swift TV: Shares Up 40.0% in Morning Trade",
+ "caption": "The Announcement Room | Swift TV Ltd (STV)\n\nSwift TV shares rose 40.0% in morning trade to $0.0070. Binding $11.7 million Sodexo equipment order is Swift's largest disclosed order yet.\n\nWhy it matters: today's order sets the equipment scope and scale; whether Swift also wins the larger Project Services contract is still open.\n\nKey points:\n• Sodexo order value: $11.7 million\n• FY26 revenue: $13.9 million\n• Cash & term deposits: $2.8 million\n• Revenue booked progressively as delivered FY27-FY29; not booked today\n• Separate Project Services contract still in tender - no award or terms\n\nWhat to watch: Project Services award uncertain, debt facility conditions open and thin cash position.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Swift TV Ltd ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: STV | 17 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #STV #SwiftTV #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a28140d7eaf514b",
+  "pdf_name": "STV-2026-12-17-draft.pdf",
+  "pdf_sha256": "4d9b811c1656a12e116ab7c03e71dd1f8bed8def0b9ab386b1bd633bbbf1f346",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a28140501f-2ad8dad3-2563-4694-b87f-7f9a5872f704-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "11Olz_LHY079iCtOeAKoy87b8Vv8zvgnm",
+  "supporting_announcements": [
+   "2026-12-17 Swift secures $11.7 million order from Sodexo [03179848].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "49936133205",
+  "cover_sha256": "166e685e84651c58a4e1612e5276d97c567720755d14c53ff34b14a8e19965b1"
+ }
+}
