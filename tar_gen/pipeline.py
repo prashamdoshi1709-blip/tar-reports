@@ -60,7 +60,12 @@ def build(ident, writer, out_dir, max_attempts=3, log=print, verbose=True):
         rep, content = writer.complete(messages)
         try:
             rep = sanitize(rep)
-            problems = check_report(rep, ident)
+            # Only the deterministic writer may treat source-attested dictionary ambiguities as advisory.
+            # AI/fixture writers and all financial, identity, grammar and publishing checks remain strict.
+            spelling_warnings = [] if getattr(writer, "mode", None) == "B-template" else None
+            problems = check_report(rep, ident, spelling_warnings=spelling_warnings)
+            if spelling_warnings:
+                log(f"  attempt {attempt}: {len(spelling_warnings)} source-attested spelling advisory field(s)")
         except (KeyError, TypeError, AttributeError, ValueError) as e:
             problems = [f"the JSON does not follow the schema ({type(e).__name__}: {e})"]
         cap = title = ctitle = layout = None

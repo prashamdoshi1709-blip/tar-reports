@@ -15,7 +15,7 @@ writer gets them back as feedback and must fix them, and a report with any remai
 import re
 
 from .common import BAD, GenError, long_date
-from .spell import SpellUnavailable, typos
+from .spell import SpellUnavailable, typos, classify_source_typos
 from .vitti import NUM_RE
 
 ADVICE = re.compile(r"\b(we recommend|you should (buy|sell|hold)|(strong )?buy rating|sell rating|investors should (buy|sell)|"
@@ -102,7 +102,7 @@ def unsupported_numbers(text, source_numbers, allowed_extra):
     return bad
 
 
-def check_report(rep, ident):
+def check_report(rep, ident, spelling_warnings=None):
     p = []
     for k, (lo, hi) in LIMITS.items():
         n = len(rep.get(k) or "")
@@ -172,6 +172,11 @@ def check_report(rep, ident):
             bad_words = typos(text)
         except SpellUnavailable:
             raise GenError("SPELLCHECK_UNAVAILABLE", "hunspell is not installed; spelling cannot be checked")
+        if bad_words and spelling_warnings is not None:
+            bad_words, advisory = classify_source_typos(bad_words, getattr(ident, "source_text", ""))
+            if advisory:
+                # No actual words in this diagnostic: logs may be public.
+                spelling_warnings.append(f"{field}: source-attested spelling ambiguity")
         if bad_words:
             p.append(f"{field}: likely misspelling(s): {', '.join(bad_words)}")
         for code in ASX_CODE.findall(text):

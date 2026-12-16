@@ -15,7 +15,22 @@ ALLOW = {"capex", "opex", "counterparty", "unfranked", "unfinalised", "pcp", "ph
          "buybacks", "adj", "cc", "cps", "eps", "npat", "ebitda", "ebit", "offtake", "offtakes", "tolling", "earnout", "guidance",
          "midpoint", "dividend", "franked", "headroom", "pre", "ytd", "yoy", "hoh", "qoq", "bps", "approx", "vs", "etc", "mpc",
          # Established cybersecurity terminology is missing from some Hunspell dictionaries.
-         "cyber", "cybersecurity", "cyberattack", "cyberattacks", "ransomware", "malware", "phishing"}
+         "cyber", "cybersecurity", "cyberattack", "cyberattacks", "ransomware", "malware", "phishing",
+         # Standard commodity units and industry vocabulary.
+         "bbl", "bbls", "premia", "boe", "mboe", "mmbtu", "feedstock", "feedstocks"}
+# Unambiguous common misspellings remain blockers even when present in a source.
+KNOWN_TYPOS = {"frist", "recieve", "recieved", "recieving", "teh", "adn", "seperate", "definately",
+               "occured", "accomodate", "untill", "sucess", "sucessful", "comapny", "finanical"}
+
+
+def classify_source_typos(words, source_text):
+    """Dictionary near-matches are not proof of an error. Only source-attested, ambiguous
+    words in deterministic extracts may be advisory. New words and known typos still fail."""
+    source_words = set(re.findall(r"[a-z]+", (source_text or "").lower()))
+    advisory = [w for w in words if w in source_words and w not in KNOWN_TYPOS]
+    blocking = [w for w in words if w not in advisory]
+    return blocking, advisory
+
 FALLBACK_COMMON = set("""a an the of in on to for and or per net new sale cash debt up as at by from total share move last first
 fell rose rises falls jumps two three four five years year of after below above over under its it is are was were be been with
 without into out than that this these those via now not no yes back down guidance revenue sales growth margin profit loss deal
