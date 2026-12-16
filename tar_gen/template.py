@@ -211,6 +211,13 @@ def compose(ident, dm, level=1, drop=frozenset()):
     drivers = [{"head": f"{i}.", "body": full_stop(prose(t))} for i, t in enumerate(dm["drivers"][:3], 1)]
     risks = [{"head": prose(r["head"]), "body": full_stop(prose(r["text"]))} for r in dm["risks"][:4 if level == 1 else 3]]
     view = full_stop(prose(dm["view"])) if dm.get("view") else ""
+    # Do not repeat an ambiguous claim of a negative refining margin when the disclosed
+    # GRM tile remains positive. Report the distinct earnings loss and margin facts instead.
+    if re.search(r"\bmargins? turned (?:sharply )?negative\b", view, re.I) and any(
+            re.search(r"\bGRM\b", k["label"], re.I) and (_num(k["value"]) or 0) > 0
+            and not re.search(r"[-−]\s*(?:[A-Z]{0,3}\$)?\s*\d", k["value"])
+            for k in dm["kpis"]):
+        view = ""
     support = getattr(ident, "support", None) or []
     about = profile_for(tk, support, short) if level < 3 else ""
     said, q = [], None
