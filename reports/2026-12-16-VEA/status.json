@@ -1,0 +1,21 @@
+{
+  "state": "BUFFER_SCHEDULED",
+  "final": false,
+  "history": [
+    {
+      "state": "HANDOFF_COMMITTED",
+      "at": "2026-12-16T13:46:48.692156+11:00"
+    },
+    {
+      "state": "BUFFER_SCHEDULED",
+      "at": "2026-12-16T13:47:05.141633+11:00",
+      "buffer_post_id": "6b21fba811a78920f85f436b"
+    }
+  ],
+  "handoff_created_at": "2026-12-16T13:46:24+11:00",
+  "handoff_commit": "e70a4c8db783abc6cd876e14ed5d4cacda1aec64",
+  "pdf_sha256": "a7c7a2bd71909dcdbada84606b896fe2a172d226426f31a9cf03e77980b1501e",
+  "updated_at": "2026-12-16T13:47:05.141633+11:00",
+  "buffer_post_id": "6b21fba811a78920f85f436b",
+  "due_at": "2026-12-16T13:50:00+11:00"
+}
