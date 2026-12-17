@@ -1,0 +1,44 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "VUL",
+ "company_name": "Vulcan Energy Resources Limited",
+ "report_date": "18 December 2026",
+ "report_date_iso": "2026-12-18",
+ "package_id": "2026-12-18_1046_1a2866644afc1806_a1",
+ "handoff_created_at": "2026-12-18T10:54:52+11:00",
+ "pdf_sha256": "f3d3a41b0ecf3ea0a274489d76acdad462b5dfd869e78694784775257f2d86a1",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-18-VUL/TAR_VUL_18Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-18-VUL/TAR_VUL_18Dec2026_cover.png",
+ "title": "VUL: Shares Up 10.2% in Morning Trade",
+ "caption": "The Announcement Room | Vulcan Energy Resources Limited (VUL)\n\nVulcan Energy Resources shares rose 10.2% in morning trade to $1.350. Optimised FDP cuts well count, keeps 10-yr production profile.\n\nWhy it matters: Vulcan has shown it can trim well count without giving up the 10-year production case; the saving stays as contingency, not proof the budget has fallen.\n\nKey points:\n• Potential CAPEX saving: about €50M\n• Lionheart CAPEX budget: €1.476B\n• Targeted first production: H2 2028\n• €50m saving sits as contingency, not a reduction to the €1.476bn budget\n• VUL removed from S&P/ASX 200 effective 21 Dec 2026 (unrelated index event)\n\nWhat to watch: reserve review pending, execution across 28 wells and debt drawdown conditions.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Vulcan Energy Resources Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: VUL | 18 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #VUL #VulcanEnergyResources #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2866644afc1806",
+  "pdf_name": "VUL-2026-12-18-draft.pdf",
+  "pdf_sha256": "292058c52a0aef1e5513ed0c55e57095312747d6eaeba7bd538a32964dd4c788",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2866640e5-cd467797-b8b9-4d29-9649-d54ceb249dd0-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1Yvk1CXdB4KFa9MaL3nioDN-UQXRjm8wh",
+  "supporting_announcements": []
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "50187431476",
+  "cover_sha256": "f8c707a7d42a84f1952daf964cc17226e60b319adb2e016934cdd929a1ffcb88"
+ }
+}
