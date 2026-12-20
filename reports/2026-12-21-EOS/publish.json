@@ -1,0 +1,47 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "EOS",
+ "company_name": "Electro Optic Systems Holdings Limited",
+ "report_date": "21 December 2026",
+ "report_date_iso": "2026-12-21",
+ "package_id": "2026-12-21_1046_1a295dabd432ff38_a1",
+ "handoff_created_at": "2026-12-21T10:55:37+11:00",
+ "pdf_sha256": "cfd7cccc1ae3b18e4f0da94368b555d0f75294c506fd77e1225ac2cbf58ff7c9",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-21-EOS/TAR_EOS_21Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-21-EOS/TAR_EOS_21Dec2026_cover.png",
+ "title": "EOS: Shares Up 12.7% in Morning Trade",
+ "caption": "The Announcement Room | Electro Optic Systems Holdings Limited (EOS)\n\nElectro Optic Systems shares rose 12.7% in morning trade to $7.460. New €44m (about $73 million) scope increase to Netherlands HELW contract.\n\nWhy it matters: today's genuinely new item is a €44m laser contract scope increase; the ATS terms and FY27 range were already on the table four days ago.\n\nKey points:\n• HELW scope increase: about $73 million\n• ATS consideration: about $84 million\n• FY27 revenue guidance: $500-700M\n• ATS completion needs German/France FI approval, financier consent; lapses…\n• Up to 8.8m EOS shares (about 4% of shares on issue) issuable at ATS completion\n\nWhat to watch: ATS completion conditions, Kuwait revenue timing and Korean contract status.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Electro Optic Systems Holdings Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: EOS | 21 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #EOS #ElectroOpticSystems #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a295dabd432ff38",
+  "pdf_name": "EOS-2026-12-21-draft.pdf",
+  "pdf_sha256": "5f0b8ca212d320eb054019120a8ea3e585dc711e1861269d5cf4864eaa869ea3",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a295d9e174-aef7225c-f371-46c8-b4f3-c72f911c3fb1-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1tqRrYV8eduVEDN-7-OIbhu24W4SUXgMD",
+  "supporting_announcements": [
+   "2026-12-21 HELW Amendment (EUR44m) [03180906].pdf",
+   "2026-12-21 Acquisition of ATS - Presentation [03180908].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "50697390593",
+  "cover_sha256": "165a7f990b525bc81b708a3ed2cf6b904127b41664ff3ab3606ab477f2626ea9"
+ }
+}
