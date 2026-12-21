@@ -1,0 +1,46 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "DWG",
+ "company_name": "Dataworks Group Limited",
+ "report_date": "22 December 2026",
+ "report_date_iso": "2026-12-22",
+ "package_id": "2026-12-22_1046_1a29b00b1f591d14_a1",
+ "handoff_created_at": "2026-12-22T10:55:11+11:00",
+ "pdf_sha256": "aacfe4c13429aee0a7c222961e00980976501c4c87863c50f436394d5e068e38",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-22-DWG/TAR_DWG_22Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-22-DWG/TAR_DWG_22Dec2026_cover.png",
+ "title": "Dataworks: $27.6m NSW Gaming Exclusion Contract Win",
+ "caption": "The Announcement Room | Dataworks Group Limited (DWG)\n\nDataworks shares rose 38.1% in morning trade to $0.1450. New contract up to $27.6 million for NSW exclusion register, a third govt program.\n\nWhy it matters: NSW adds a third government program and a path to FY28 profit on the company's own guidance, but most of its value still rests on options NSW controls.\n\nKey points:\n• NSW contract value: Up to $27.6 million\n• Build revenue: $6.5 million\n• Operate revenue: $21.1 million\n• 3-year operational term from build completion, plus 2 one-year NSW options\n• Pipeline talks in other jurisdictions continue, as previously disclosed\n\nWhat to watch: extension dependency, cash runway and milestone timing.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• What Dataworks said\n• How we got here\n• What to monitor next\n\nSource: Dataworks Group Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: DWG | 22 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #DWG #Dataworks #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a29b00b1f591d14",
+  "pdf_name": "DWG-2026-12-22-draft.pdf",
+  "pdf_sha256": "1bfdcb72d01d81001191e30e4d113d269d303cae3c6a4677582a6ff8d28ddd32",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a29b003f2b-2d91b34c-7eb1-4186-8b84-7e8bed6929d6-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1uuD4gbGe38Xj6Uz9ma8Hos30wm_QAtno",
+  "supporting_announcements": [
+   "2026-12-22 DWG Secures $27.6m NSW Government Contract [03181617].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 2,
+  "run_id": "50929738016",
+  "cover_sha256": "96b9ddee0e80133e6e4957a9d4437eabb81f38589ba2e268e41139729f542b30"
+ }
+}
