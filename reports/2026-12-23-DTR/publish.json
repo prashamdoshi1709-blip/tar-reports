@@ -1,0 +1,46 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "DTR",
+ "company_name": "Dateline Resources Limited",
+ "report_date": "23 December 2026",
+ "report_date_iso": "2026-12-23",
+ "package_id": "2026-12-23_1046_1a2a026c6dd78fa7_a1",
+ "handoff_created_at": "2026-12-23T10:55:11+11:00",
+ "pdf_sha256": "ef52d15542e5b91b42c5ceb00467d88777d47f447f3bb0754021d734d7a1e9f1",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-23-DTR/TAR_DTR_23Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-23-DTR/TAR_DTR_23Dec2026_cover.png",
+ "title": "Dateline Resources: Shares Up 46.4% in Morning Trade",
+ "caption": "The Announcement Room | Dateline Resources Limited (DTR)\n\nDateline Resources shares rose 46.4% in morning trade to $0.1320. Trafigura commitment letter for up to US$250 million senior secured facility.\n\nWhy it matters: dateline has lined up the money and the buyer for Colosseum's gold; it still needs the Ninth Circuit to let it dig.\n\nKey points:\n• Financing commitment letter: US$250 million\n• Early advance option: US$50 million\n• Colosseum PRE-TAX NPV5: US$785.0 million\n• Financing process moves toward full documentation with a named counterparty\n• Up to US$10 million of prior project spend may offset the 25% equity…\n\nWhat to watch: injunction still in force, conditions precedent and equity funding gap.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• Key risks and uncertainties\n• Analyst view\n\nSource: Dateline Resources Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: DTR | 23 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #DTR #DatelineResources #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2a026c6dd78fa7",
+  "pdf_name": "DTR-2026-12-23-draft.pdf",
+  "pdf_sha256": "5543a29aa96a565273e69f81694e9afd59ad9774db5f447bc915babd011d95b7",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2a0263e3d-4abe39b8-ab2a-480f-916f-740184e5e8af-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1HAM_60S-W0Upp6PLKJDe5SMplrMpDanx",
+  "supporting_announcements": [
+   "2026-12-23 US$250M Financing Offer & Life-of-Mine Offtake [03182243].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "51202458199",
+  "cover_sha256": "f1c0130083f7b54da64dc2b1cf46f98326f36c3ecf1b7457ced444516b9d2b57"
+ }
+}
