@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """TAR Buffer scheduler (runs in GitHub Actions, stdlib only).
 
+REV 9 (28 Dec 2026, owner-authorised): target publication is 11:30 AM Sydney on full ASX trading days.
+If the verified handoff is ready too late for that slot, retain the existing earliest-safe-future-slot and cutoff rules.
+All verification, attribution, trading-day and duplicate safeguards remain unchanged.
+
 REV 8 (6 Nov 2026, owner-authorised EARLY PUBLICATION from Monday 9 Nov 2026): the fixed 3:00 PM slot is gone. As soon as a
 verified publish.json exists and every check below passes (including the public Pages check), the post is created for
 "now + about 3 minutes" (Buffer needs a future dueAt) and goes out immediately. Cutoff for creating a post is now
@@ -195,8 +199,11 @@ def all_posts():
 
 
 def early_slot(n):
-    """dueAt for an early (as-soon-as-ready) post: now + 3 minutes, whole minute. Buffer requires a future dueAt."""
-    return (n + timedelta(minutes=3)).replace(second=0, microsecond=0)
+    """Target 11:30 AM Sydney; if verification finishes late, use the existing earliest safe future slot."""
+    n = n.astimezone(SYD)
+    target = n.replace(hour=11, minute=30, second=0, microsecond=0)
+    earliest = (n + timedelta(minutes=3)).replace(second=0, microsecond=0)
+    return max(target, earliest)
 
 
 def post_is_tar_report_today(p, today):
@@ -445,7 +452,7 @@ def main():
         die("caption empty or incomplete: a PDF is never posted without its full caption")
 
     # ---- the single createPost call; an uncertain outcome is never retried, Buffer is re-read first
-    slot = early_slot(now_syd())  # REV 8: publish as soon as every check has passed (now + about 3 minutes)
+    slot = early_slot(now_syd())  # REV 9: 11:30 AM Sydney target, or earliest safe future slot if ready late
     inp = {"channelId": CHANNEL_ID, "schedulingType": "automatic", "mode": "customScheduled",
            "dueAt": slot.isoformat(), "saveToDraft": False, "text": cap,
            "assets": [{"document": {"url": pdf_url, "thumbnailUrl": png_url, "title": title}}]}
