@@ -1,0 +1,46 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "FLC",
+ "company_name": "Fluence Corporation Limited",
+ "report_date": "29 December 2026",
+ "report_date_iso": "2026-12-29",
+ "package_id": "2026-12-29_1046_1a2bf0d9e94d9dde_a1",
+ "handoff_created_at": "2026-12-29T10:55:13+11:00",
+ "pdf_sha256": "1a251af58ef587bed6fb7594809255bc4f68ef0c579b73981e8c78cfb3972d96",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-29-FLC/TAR_FLC_29Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-29-FLC/TAR_FLC_29Dec2026_cover.png",
+ "title": "Fluence: US$3.9m Italy Biomethane Contract Win",
+ "caption": "The Announcement Room | Fluence Corporation Limited (FLC)\n\nFluence shares rose 17.0% in morning trade to $0.0550. New US$3.9 million Italy biomethane/wastewater contract announced today.\n\nWhy it matters: A single contract win lengthens FLC's order book but says nothing yet about whether Q4's promised order and cash-flow catch-up actually arrives.\n\nKey points:\n• New contract value: US$3.9 million\n• Backlog: US$47.1 million\n• YTD Q3 2026 EBITDA: US$4.7 million\n• Adds multi-year project to pipeline alongside existing $47.1 million backlog\n\nWhat to watch: approvals and timing risk, order booking delays and operating cash flow.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Fluence Corporation Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: FLC | 29 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #FLC #Fluence #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2bf0d9e94d9dde",
+  "pdf_name": "FLC-2026-12-29-draft.pdf",
+  "pdf_sha256": "afad5b5869aa05b60f2b0d462926351d514cfe228febd7660c47fd7d40394981",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2bf0c9103-748ae642-3239-4dd3-bfe6-a30ae4c06048-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1EvJ5omNssjqCK3YPsQMmA31L7ywV1mtm",
+  "supporting_announcements": [
+   "2026-12-29 FLC Secures US $3.9M Biomethane and WW Treatment Contract [03183070].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "52412276519",
+  "cover_sha256": "4ae32202f4fb59a4b43681cb28e44c0e8b1ce0577f8af9c322503da228d4c854"
+ }
+}
