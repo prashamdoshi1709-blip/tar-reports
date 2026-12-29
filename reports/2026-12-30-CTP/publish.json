@@ -1,0 +1,47 @@
+{
+ "schema": 4,
+ "mode": "LIVE",
+ "ticker": "CTP",
+ "company_name": "Central Petroleum Limited",
+ "report_date": "30 December 2026",
+ "report_date_iso": "2026-12-30",
+ "package_id": "2026-12-30_1046_1a2c43340f61f8a8_a1",
+ "handoff_created_at": "2026-12-30T10:55:10+11:00",
+ "pdf_sha256": "62efa9dbe10a825109aa09334be45f229575624c16245265dfbda44296d04965",
+ "pdf_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-30-CTP/TAR_CTP_30Dec2026.pdf",
+ "cover_url": "https://prashamdoshi1709-blip.github.io/tar-reports/reports/2026-12-30-CTP/TAR_CTP_30Dec2026_cover.png",
+ "title": "Central Petroleum: Shares Down 12.9% in Morning Trade",
+ "caption": "The Announcement Room | Central Petroleum Limited (CTP)\n\nCentral Petroleum shares fell 12.9% in morning trade to $0.0270. PV15 flow attempt after completion unsuccessful, likely due to water.\n\nWhy it matters: central has spent about 19% more than budgeted and still has two uncommercial wells; January's coil tubing results are the next real test.\n\nKey points:\n• PV14/15 cost (central share): $31 million\n• Coil tubing cost estimate: $0.6 million\n• PV15 gathering TIE-in target: Mid-Jan 2027\n• Coil tubing unit moves to PV14 in early January 2027, then PV15 if approved\n• PV15 clean-out in late January 2027 requires Joint Venture approval\n\nWhat to watch: PV14 rate decline, JV approval pending and plant capacity target.\n\nInside the two-page report:\n• Why the market reacted\n• What has changed\n• How we got here\n• What to monitor next\n• Key risks and uncertainties\n\nSource: Central Petroleum Limited ASX announcements; analysis adapted from the Vitti Capital Daily Mover.\n\nASX: CTP | 30 December 2026\n\nGeneral information only. Not financial advice.\n\n#ASX #CTP #CentralPetroleum #AustralianStocks",
+ "vitti_source": {
+  "basis": "VITTI_DAILY_MOVER",
+  "email_message_id": "1a2c43340f61f8a8",
+  "pdf_name": "CTP-2026-12-30-draft.pdf",
+  "pdf_sha256": "dd09e7fe0807c38471dfb8db608d11ce9c69ae1396c7f66749cdf7d72be83f80",
+  "independently_verified": false,
+  "rfc822_message_id": "<010601a2c432bb23-cad06f2c-c40d-449b-8d29-83f9e14e3ac9-000000@ap-northeast-1.amazonses.com>",
+  "drive_package_folder_id": "1MZnXSiv1nYnVTP7v6KEZEyROn3MLyNV4",
+  "supporting_announcements": [
+   "2026-12-30 ECH- Echelon Palm Valley Drilling Update [03183323].pdf",
+   "2026-12-30 Palm Valley Drilling Update [03183366].pdf"
+  ]
+ },
+ "claude_verification": {
+  "vitti_sender_verified": true,
+  "vitti_pdf_readable": true,
+  "company_date_match": true,
+  "final_pdf_valid": true,
+  "visual_check_done": true,
+  "no_duplicate": true,
+  "master_switch_enabled": true
+ },
+ "generator": {
+  "name": "tar_gen",
+  "version": "1.2.0",
+  "writer_mode": "B-template",
+  "model": "template",
+  "fallback_reason": null,
+  "attempts": 1,
+  "run_id": "52640871702",
+  "cover_sha256": "7fcda45db3cf06a647c8d68ff2ebc677e1bc81a5f08d083fc823d46464b141b6"
+ }
+}
